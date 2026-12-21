@@ -112,16 +112,35 @@ curl -s -X PUT https://www.46666666.xyz/blog/api/posts/my-post \
 
 | 路径 | 说明 |
 | --- | --- |
-| `/home/ubuntu/astro-blog` | 代码目录（`git pull` 部署） |
+| `/home/ubuntu/astro-blog` | 代码目录（git 仓库，`origin` 指向 GitHub） |
 | `/var/www/su-blog/blog` | 指向最新构建产物的软链接（nginx `root /var/www/su-blog;`） |
 | `/etc/nginx/sites-available/ayeria` | vhost，仓库副本在 `deploy/nginx-ayeria.conf` |
 | `su-blog-api.service` | 文章 API，unit 文件在 `deploy/su-blog-api.service` |
 
-更新线上：
+更新线上（两种方式，任选其一）：
 
 ```bash
-ssh vm118
-cd /home/ubuntu/astro-blog && bash deploy/deploy.sh
+# 方式一：从本机推送部署（推荐）。vm118 访问 GitHub 很慢，git pull 经常超时，所以日常用推送；
+# 服务器收到推送后由 deploy/post-receive 钩子自动完成下面的构建发布步骤。
+git remote add vm118 ssh://vm118/home/ubuntu/astro-blog   # 只需一次
+git push vm118 main
+
+# 方式二：服务器能访问 GitHub 时，在服务器上执行
+ssh vm118 'cd /home/ubuntu/astro-blog && bash deploy/deploy.sh'
+```
+
+两种方式都会：安装依赖 → `pnpm build`（含 Pagefind）→ 发布到 `/var/www/su-blog/blog` → 重启 `su-blog-api`。
+
+注意：通过 API 新增 / 编辑的文章只存在于服务器的工作区里（未提交）。想把它们同步回本机或 GitHub，可以
+`rsync -av vm118:/home/ubuntu/astro-blog/src/content/posts/ ./src/content/posts/`；如果服务器上的文章被 API 改过、
+而本机又改了同一篇再推送，推送会被 git 拒绝，需要先在服务器上 `git stash` 或提交。
+
+推送部署的初始化（服务器上只需一次）：
+
+```bash
+git init -b main /home/ubuntu/astro-blog
+git -C /home/ubuntu/astro-blog config receive.denyCurrentBranch updateInstead
+ln -s ../../deploy/post-receive /home/ubuntu/astro-blog/.git/hooks/post-receive   # 代码推上去之后再执行
 ```
 
 首次安装或改动服务 / nginx 配置后：

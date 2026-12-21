@@ -1,0 +1,52 @@
+---
+import {
+	formatCountdown,
+	LIFESPAN_YEARS,
+	remainingLifespan,
+} from "../utils/lifespan";
+
+// 构建时先渲染一份静态结果，脚本接管前不出现空白
+const initial = remainingLifespan(Date.now());
+const initialText = initial
+	? formatCountdown(initial)
+	: `已满 ${LIFESPAN_YEARS} 岁`;
+---
+
+<div id="life-countdown" class="card-base px-6 md:px-8 py-5 mb-4 onload-animation">
+    <div class="transition text-sm text-50 mb-1">寿命倒计时</div>
+    <div class="transition font-bold text-black/75 dark:text-white/75 text-lg md:text-xl break-words">
+        距离 {LIFESPAN_YEARS} 岁还有
+        <span data-countdown class="text-[var(--primary)] tabular-nums">{initialText}</span>
+    </div>
+</div>
+
+<script>
+	import {
+		LIFESPAN_YEARS,
+		formatCountdown,
+		remainingLifespan,
+	} from "../utils/lifespan";
+
+	// 本脚本是内联模块脚本，swup 每次换页都会重建并重新执行它，所以直接启动即可，无需挂换页钩子
+	let timer: number | undefined;
+
+	// 让 #life-countdown 里的文本每秒刷新
+	function startCountdown() {
+		const root = document.getElementById("life-countdown");
+		const output = root?.querySelector<HTMLElement>("[data-countdown]");
+		if (!root || !output) return;
+
+		const render = () => {
+			const remaining = remainingLifespan(Date.now());
+			output.textContent = remaining
+				? formatCountdown(remaining)
+				: `已满 ${LIFESPAN_YEARS} 岁`;
+			// 节点被 swup 换页移除后自动停止；对齐到下一整秒，避免定时器漂移
+			if (!remaining || !root.isConnected) return;
+			timer = window.setTimeout(render, 1000 - (Date.now() % 1000));
+		};
+		render();
+	}
+
+	startCountdown();
+</script>

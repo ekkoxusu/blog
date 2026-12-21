@@ -1,0 +1,102 @@
+---
+import { Icon } from "astro-icon/components";
+import type { Project } from "../data/projects";
+import { monthDay, type TimelineGroup } from "../utils/timeline-utils";
+
+interface Props {
+	groups: TimelineGroup<Project>[];
+	// 年份行右侧的数量单位，例如 “个作品”
+	unit: string;
+}
+
+const { groups, unit } = Astro.props;
+---
+
+<!-- 结构与样式沿用归档页 ArchivePanel 的时间线：年份 → 日期列 / 圆点虚线列 / 内容列 -->
+<div class="card-base px-8 py-6">
+    {groups.map((group) => (
+        <div>
+            <div class="flex flex-row w-full items-center h-[3.75rem]">
+                <div class="w-[15%] md:w-[10%] transition text-2xl font-bold text-right text-75">
+                    {group.year}
+                </div>
+                <div class="w-[15%] md:w-[10%]">
+                    <div
+                            class="h-3 w-3 bg-none rounded-full outline outline-[var(--primary)] mx-auto
+                  -outline-offset-[2px] z-50 outline-3"
+                    ></div>
+                </div>
+                <div class="w-[70%] md:w-[80%] transition text-left text-50">
+                    {group.items.length} {unit}
+                </div>
+            </div>
+
+            {group.items.map((item) => {
+                // 有链接的整行可点击并在新标签页打开，未公开的项目只展示不加链接
+                const Row = item.url ? "a" : "div";
+                return (
+                    <Row
+                            href={item.url}
+                            target={item.url ? "_blank" : undefined}
+                            rel={item.url ? "noopener" : undefined}
+                            class:list={["flex flex-row w-full min-h-[3.5rem] rounded-lg py-2", { "group btn-plain": !!item.url }]}
+                    >
+                        <!-- 日期 -->
+                        <div class="w-[15%] md:w-[10%] transition text-sm text-right text-50">
+                            {monthDay(item.date)}
+                        </div>
+
+                        <!-- 圆点和虚线 -->
+                        <div class="w-[15%] md:w-[10%] relative dash-line self-stretch flex items-center">
+                            <div
+                                    class="transition-all mx-auto w-1 h-1 rounded group-hover:h-5
+                       bg-[oklch(0.5_0.05_var(--hue))] group-hover:bg-[var(--primary)]
+                       outline outline-4 z-50
+                       outline-[var(--card-bg)]
+                       group-hover:outline-[var(--btn-plain-bg-hover)]
+                       group-active:outline-[var(--btn-plain-bg-active)]"
+                            ></div>
+                        </div>
+
+                        <!-- 名称与简介 -->
+                        <div class="w-[70%] md:w-[60%] text-left pr-2 md:pr-8 min-w-0">
+                            <div
+                                    class="transition-all flex items-center gap-1 font-bold text-75
+                     group-hover:translate-x-1 group-hover:text-[var(--primary)]"
+                            >
+                                <span class="truncate">{item.name}</span>
+                                {item.url && (
+                                    <Icon name="fa6-solid:arrow-up-right-from-square" class="md:hidden transition shrink-0 text-[0.75rem] text-black/[0.2] dark:text-white/[0.2]" />
+                                )}
+                            </div>
+                            <div class="transition text-sm text-50 line-clamp-2 md:line-clamp-1">
+                                {item.description}
+                            </div>
+                        </div>
+
+                        <!-- 链接列：仅桌面端显示 -->
+                        <div class="hidden md:flex md:w-[20%] items-center text-sm transition text-30">
+                            {item.url ? (
+                                <span class="inline-flex items-center gap-1 text-[var(--primary)]">
+                                    GitHub
+                                    <Icon name="fa6-solid:arrow-up-right-from-square" class="transition text-[0.75rem]" />
+                                </span>
+                            ) : (
+                                <span>未公开</span>
+                            )}
+                        </div>
+                    </Row>
+                );
+            })}
+        </div>
+    ))}
+</div>
+
+<style>
+    /* 行高随简介行数变化，连线不能用依赖固定父高度的 height: 100% */
+    .dash-line::before {
+        height: auto;
+        top: 0;
+        bottom: 0;
+    }
+</style>

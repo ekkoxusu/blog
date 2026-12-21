@@ -1,0 +1,9 @@
+/* 全站样式入口（在 Layout.astro 中引入）。
+   用 @import 把其余样式合并进同一个 PostCSS 根：markdown.css 里的 `@apply link`
+   依赖 components.css 定义的自定义类，合并后不再受 Vite 并行转换顺序影响。 */
+@import "./components.css";
+@import "./markdown.css";
+@import "./scrollbar.css";
+@import "./transition.css";
+@import "./photoswipe.css";
+@import "./expressive-code.css";

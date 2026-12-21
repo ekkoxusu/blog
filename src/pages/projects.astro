@@ -1,0 +1,17 @@
+---
+import LifeCountdown from "@components/LifeCountdown.astro";
+import ProjectTimeline from "@components/ProjectTimeline.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { projects } from "../data/projects";
+import { groupByYear } from "../utils/timeline-utils";
+
+// 作品时间线：数据来自 src/data/projects.ts，按年份从新到旧分组
+const groups = groupByYear(projects);
+---
+
+<MainGridLayout title={i18n(I18nKey.projects)} description="溯做过的一些工具、实验与作品，按时间线整理。">
+    <LifeCountdown />
+    <ProjectTimeline groups={groups} unit="个作品" />
+</MainGridLayout>

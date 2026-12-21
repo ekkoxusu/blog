@@ -1,0 +1,32 @@
+# 文章 API（/blog/api/）的 systemd 服务。
+# 安装：sudo cp deploy/su-blog-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now su-blog-api
+# BLOG_API_TOKEN 放在 /home/ubuntu/astro-blog/.env（权限 600），不要写进仓库。
+
+[Unit]
+Description=Su Blog post API (Astro blog at /blog/)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/astro-blog
+EnvironmentFile=/home/ubuntu/astro-blog/.env
+Environment=BLOG_REPO_DIR=/home/ubuntu/astro-blog
+Environment=BLOG_DIST_DIR=/var/www/su-blog/blog
+Environment=BLOG_SITE_URL=https://www.46666666.xyz/blog
+Environment=BLOG_API_HOST=127.0.0.1
+Environment=BLOG_API_PORT=18950
+Environment=BLOG_BUILD_TIMEOUT=180
+# 构建需要 /usr/local 下的 node 与 pnpm
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/ubuntu
+ExecStart=/usr/bin/python3 /home/ubuntu/astro-blog/api/blog_api.py serve
+Restart=on-failure
+RestartSec=3
+
+# 加固：系统目录只读，进程不能提权
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full

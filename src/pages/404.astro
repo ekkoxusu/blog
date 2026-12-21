@@ -1,0 +1,16 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { url } from "@utils/url-utils";
+---
+
+<MainGridLayout title="404" description="页面不存在">
+    <div class="card-base z-10 px-9 py-6 relative w-full">
+        <h1 class="transition w-full block font-bold mb-3 text-3xl text-black/90 dark:text-white/90">404</h1>
+        <p class="transition text-50 mb-6">页面不存在，或者已经被移动了。</p>
+        <a href={url('/')} class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
+            {i18n(I18nKey.home)}
+        </a>
+    </div>
+</MainGridLayout>

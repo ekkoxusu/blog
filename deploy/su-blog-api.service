@@ -1,5 +1,6 @@
 # 文章 API（/blog/api/）的 systemd 服务。
 # 安装：sudo cp deploy/su-blog-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl enable --now su-blog-api
+# 更新：sudo cp deploy/su-blog-api.service /etc/systemd/system/ && sudo systemctl daemon-reload && sudo systemctl restart su-blog-api
 # BLOG_API_TOKEN 放在 /home/ubuntu/astro-blog/.env（权限 600），不要写进仓库。
 
 [Unit]
@@ -30,3 +31,6 @@ RestartSec=3
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getCategoryList } from "../utils/content-utils";
+
+const categories = await getCategoryList();
+---
+
+<MainGridLayout title="分类" description="按分类浏览溯的博客全部文章">
+    <div class="card-base px-8 py-6">
+        <h1 class="text-2xl font-bold mb-4">分类</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {categories.map((category) => (
+                <a href={category.url} class="flex items-center justify-between rounded-xl border border-[var(--line-divider)] px-4 py-3 hover:bg-[var(--btn-regular-bg)] transition">
+                    <span class="font-medium">{category.name}</span>
+                    <span class="text-sm text-[var(--deep-text)]/60">{category.count} 篇</span>
+                </a>
+            ))}
+        </div>
+    </div>
+</MainGridLayout>

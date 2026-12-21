@@ -11,6 +11,8 @@
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
     "new-post": "node scripts/new-post.js",
+    "plan:content": "node scripts/content-plan.mjs --write",
+    "check:content": "node scripts/verify-content.mjs",
     "test": "node --test tests/lifespan.test.ts && python3 -m unittest discover -s api -p \"test_*.py\"",
     "format": "biome format --write ./src",
     "lint": "biome check --write ./src",

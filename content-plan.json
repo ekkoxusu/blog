@@ -1,0 +1,935 @@
+{
+  "rule": {
+    "java2024": {
+      "start": "2024-01-05",
+      "gapCycle": [
+        9,
+        11,
+        7,
+        13,
+        8,
+        10,
+        6,
+        12,
+        5,
+        14
+      ],
+      "gapRange": [
+        3,
+        15
+      ],
+      "range": [
+        "2024-01-01",
+        "2024-12-31"
+      ]
+    },
+    "agent2026": {
+      "start": "2026-01-01",
+      "gapCycle": [
+        10,
+        9,
+        11,
+        8,
+        12,
+        10,
+        9,
+        11,
+        8,
+        12
+      ],
+      "gapRange": [
+        2,
+        30
+      ],
+      "range": [
+        "2026-01-01",
+        "2026-12-21"
+      ]
+    }
+  },
+  "count": 72,
+  "articles": [
+    {
+      "slug": "java-concurrency-01-thread-jmm",
+      "title": "并发基础：线程生命周期、JMM 与 happens-before",
+      "description": "从线程状态、Java 内存模型到 happens-before 规则，打牢高并发编程的理论地基。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-01-05"
+    },
+    {
+      "slug": "java-concurrency-02-synchronized-monitor",
+      "title": "synchronized 与对象 Monitor、锁升级原理",
+      "description": "结合对象头与 Monitor 机制，讲透 synchronized 的锁升级、偏斜与性能取舍。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-01-14"
+    },
+    {
+      "slug": "java-concurrency-03-volatile-cas-atomic",
+      "title": "volatile、CAS 与原子类：无锁并发实战",
+      "description": "理解可见性、有序性与 CAS 的 ABA 问题，掌握 Atomic 与 LongAdder 的工程用法。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-01-25"
+    },
+    {
+      "slug": "java-concurrency-04-aqs-reentrantlock",
+      "title": "AQS 与 ReentrantLock 源码剖析",
+      "description": "从 state、CLH 队列到 Condition，逐段拆解 AQS 与 ReentrantLock 的实现。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-02-01"
+    },
+    {
+      "slug": "java-concurrency-05-thread-pool-tuning",
+      "title": "线程池 ThreadPoolExecutor 参数、拒绝策略与生产调优",
+      "description": "讲清线程池执行流程、队列与拒绝策略，给出可落地的容量估算和监控方案。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-02-14"
+    },
+    {
+      "slug": "java-concurrency-06-concurrent-collections",
+      "title": "并发容器：ConcurrentHashMap、BlockingQueue 与 CopyOnWrite",
+      "description": "对比常用并发容器的内部结构、适用场景与常见误用，帮助你在高并发场景下正确选型与避坑。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-02-22"
+    },
+    {
+      "slug": "java-concurrency-07-sync-tools-completablefuture",
+      "title": "并发工具实战：CountDownLatch、CyclicBarrier、Semaphore 与 CompletableFuture",
+      "description": "用真实业务场景串起同步器与异步编排，掌握异常处理和线程池隔离。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-03-03"
+    },
+    {
+      "slug": "java-concurrency-08-troubleshooting-arthas",
+      "title": "并发故障排查：死锁、线程泄漏、CPU 飙高与 Arthas",
+      "description": "整理线程类故障的定位路径与 Arthas 命令，附生产排查案例。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-03-09"
+    },
+    {
+      "slug": "java-concurrency-09-high-concurrency-architecture",
+      "title": "高并发架构选型：限流、异步与 Disruptor/Reactor/Netty",
+      "description": "从单机并发到架构并发，比较队列、Reactor 与 Netty 的选型和落地要点。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高并发"
+      ],
+      "series": "Java 高并发",
+      "year": 2024,
+      "published": "2024-03-21"
+    },
+    {
+      "slug": "java-ha-01-ha-basics",
+      "title": "高可用基础：SLA、故障域、冗余与容错设计",
+      "description": "从 SLA 与故障域出发，建立冗余、隔离、降级和恢复的高可用设计框架。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-03-26"
+    },
+    {
+      "slug": "java-ha-02-service-governance",
+      "title": "服务治理：超时、重试、幂等与指数退避",
+      "description": "梳理 RPC 治理四件套，讲清重试风暴、幂等键设计与退避策略。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-04-09"
+    },
+    {
+      "slug": "java-ha-03-rate-limit-circuit-breaker",
+      "title": "限流与熔断：令牌桶、漏桶、滑动窗口与 Sentinel/Resilience4j",
+      "description": "对比常见限流算法与熔断状态机，给出 Java 组件选型与参数经验。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-04-18"
+    },
+    {
+      "slug": "java-ha-04-degrade-isolation-bulkhead",
+      "title": "降级、隔离与舱壁模式",
+      "description": "用舱壁、线程池隔离和降级开关把故障关进笼子，守住核心链路与关键业务。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-04-29"
+    },
+    {
+      "slug": "java-ha-05-cache-high-availability",
+      "title": "缓存高可用：穿透、击穿、雪崩、热 key 与多级缓存一致性",
+      "description": "系统梳理缓存三大经典问题、热 key 治理以及多级缓存一致性方案。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-05-06"
+    },
+    {
+      "slug": "java-ha-06-message-queue-ha",
+      "title": "消息队列高可用：Kafka/RocketMQ 可靠性、顺序、幂等与积压治理",
+      "description": "从生产、存储到消费全链路分析 Kafka/RocketMQ 消息可靠性、顺序与积压处理。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-05-19"
+    },
+    {
+      "slug": "java-ha-07-distributed-lock-transaction",
+      "title": "分布式锁与分布式事务：Redis/etcd/ZooKeeper 与 Seata/Saga/TCC",
+      "description": "比较 Redis/etcd/ZooKeeper 分布式锁与 Seata/Saga/TCC 事务模式，明确一致性边界与取舍。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-05-27"
+    },
+    {
+      "slug": "java-ha-08-database-ha",
+      "title": "数据库高可用：读写分离、主从延迟与分库分表",
+      "description": "讲透读写分离、主从延迟处理、分库分表与数据迁移的高可用实践。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-06-06"
+    },
+    {
+      "slug": "java-ha-09-observability-chaos",
+      "title": "全链路可观测性与故障演练：日志、指标、链路、混沌工程与预案",
+      "description": "建立指标、日志、链路三位一体的观测体系，用混沌工程验证预案。",
+      "category": "Java",
+      "tags": [
+        "Java",
+        "高可用"
+      ],
+      "series": "Java 高可用",
+      "year": 2024,
+      "published": "2024-06-12"
+    },
+    {
+      "slug": "jvm-01-memory-layout",
+      "title": "JVM 内存结构与对象布局",
+      "description": "拆解运行时数据区、对象头与对齐填充，理解堆、栈、元空间的分工。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-06-24"
+    },
+    {
+      "slug": "jvm-02-gc-basics",
+      "title": "垃圾回收基础：可达性、引用类型、分代与收集算法",
+      "description": "从可达性分析到分代假说，系统掌握引用类型与常见垃圾收集算法的原理和取舍。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-06-29"
+    },
+    {
+      "slug": "jvm-03-gc-collectors",
+      "title": "垃圾收集器：Serial、Parallel、CMS、G1 与 ZGC 演进选型",
+      "description": "梳理 Serial、Parallel、CMS、G1 与 ZGC 的停顿模型和适用场景，给出选型与参数建议。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-07-13"
+    },
+    {
+      "slug": "jvm-04-classloading-spi",
+      "title": "类加载机制、双亲委派、SPI 与热部署",
+      "description": "理解类加载过程、双亲委派破坏案例、SPI 机制与热部署的边界。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-07-22"
+    },
+    {
+      "slug": "jvm-05-jit-escape-analysis",
+      "title": "编译执行：解释器、JIT 与逃逸分析",
+      "description": "讲清解释执行、分层编译、内联与逃逸分析的工作原理，以及它们对性能的实际影响。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-08-02"
+    },
+    {
+      "slug": "jvm-06-jvm-tuning-containers",
+      "title": "JVM 参数调优与容器内存限制",
+      "description": "围绕容器 CPU/内存限额讲清堆、元空间、线程栈与 GC 参数配置。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-08-09"
+    },
+    {
+      "slug": "jvm-07-oom-memory-leak",
+      "title": "线上 OOM 与内存泄漏排查：jmap、MAT 与 Arthas",
+      "description": "整理 OOM 类型、堆转储采集与 MAT/Arthas 分析流程及案例。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-08-22"
+    },
+    {
+      "slug": "jvm-08-cpu-high-gc-pause",
+      "title": "CPU 飙高与 GC 卡顿生产排查案例",
+      "description": "从监控指标和现场命令入手，还原 CPU 飙高与 GC 卡顿的排查过程。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-08-30"
+    },
+    {
+      "slug": "jvm-09-profiling-tools",
+      "title": "字节码与性能诊断工具全景：JFR、async-profiler 等",
+      "description": "盘点 javap、JFR、async-profiler 等工具，建立性能诊断工具箱。",
+      "category": "JVM",
+      "tags": [
+        "JVM"
+      ],
+      "series": "JVM 深入",
+      "year": 2024,
+      "published": "2024-09-09"
+    },
+    {
+      "slug": "mysql-01-architecture-sql-execution",
+      "title": "MySQL 架构与一条 SQL 的执行过程",
+      "description": "从连接器、解析器、优化器到执行引擎，跟踪一条 SQL 的完整旅程。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-09-15"
+    },
+    {
+      "slug": "mysql-02-innodb-btree-index",
+      "title": "InnoDB 存储引擎与 B+ 树索引原理",
+      "description": "理解 InnoDB 页结构、聚簇索引与二级索引，讲透 B+ 树为何适合磁盘。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-09-27"
+    },
+    {
+      "slug": "mysql-03-index-optimization-explain",
+      "title": "索引优化、执行计划、覆盖索引与索引失效",
+      "description": "结合 EXPLAIN 字段与真实 SQL，总结索引设计原则和失效场景。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-10-02"
+    },
+    {
+      "slug": "mysql-04-mvcc-transaction",
+      "title": "事务 ACID、MVCC 与 undo 版本链",
+      "description": "从隔离级别、ReadView 到 undo 版本链，讲清 MVCC 如何实现读写不阻塞。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-10-16"
+    },
+    {
+      "slug": "mysql-05-locks-gap-next-key-deadlock",
+      "title": "锁机制：行锁、间隙锁、临键锁与死锁分析",
+      "description": "梳理 InnoDB 各类锁的加锁规则，复盘典型死锁日志与规避手段。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-10-25"
+    },
+    {
+      "slug": "mysql-06-redo-undo-binlog-2pc",
+      "title": "redo log、undo log、binlog 与两阶段提交、崩溃恢复",
+      "description": "讲透三种日志的职责、两阶段提交流程以及崩溃恢复与主从一致性。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-11-05"
+    },
+    {
+      "slug": "mysql-07-replication-ha",
+      "title": "主从复制、半同步、组复制与读写分离",
+      "description": "从 binlog 复制到 MGR，分析复制延迟、故障切换与读写分离方案。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-11-12"
+    },
+    {
+      "slug": "mysql-08-sharding-ddl-hot-cold",
+      "title": "分库分表、在线 DDL、分页与冷热分离",
+      "description": "讨论分片键选择、跨片查询、在线变更与冷热数据治理的工程实践。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-11-25"
+    },
+    {
+      "slug": "mysql-09-slow-query-tuning",
+      "title": "慢查询排查与 MySQL 生产调优实战",
+      "description": "从慢日志、锁等待到参数与 SQL 改写，形成一套可复用的调优清单。",
+      "category": "MySQL",
+      "tags": [
+        "MySQL"
+      ],
+      "series": "MySQL 深入",
+      "year": 2024,
+      "published": "2024-12-03"
+    },
+    {
+      "slug": "agent-01-from-java-to-agent-engineer",
+      "title": "从 Java 开发到 Agent 工程师：能力地图与学习路线",
+      "description": "为 Java 开发者画出 Agent 工程师能力地图，给出 36 篇体系的学习路径与阶段目标。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M1 基础认知",
+      "year": 2026,
+      "published": "2026-01-01"
+    },
+    {
+      "slug": "agent-02-llm-basics-tokens-context",
+      "title": "LLM 基础：Token、上下文窗口、采样参数、成本与延迟",
+      "description": "用工程视角理解 Token、上下文窗口、采样参数，以及成本和延迟的估算方法。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M1 基础认知",
+      "year": 2026,
+      "published": "2026-01-11"
+    },
+    {
+      "slug": "agent-03-prompt-engineering-structured-output",
+      "title": "Prompt Engineering 与结构化输出",
+      "description": "系统讲解提示词设计、少样本示例与 JSON Schema 结构化输出在 Java 里的落地。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M1 基础认知",
+      "year": 2026,
+      "published": "2026-01-20"
+    },
+    {
+      "slug": "agent-04-function-calling-tool-use",
+      "title": "Function Calling / Tool Use 原理与 Java 实现",
+      "description": "拆解工具调用的协议流程，用 Java 手写一个可扩展的 Tool Registry 与调度器。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M1 基础认知",
+      "year": 2026,
+      "published": "2026-01-31"
+    },
+    {
+      "slug": "agent-05-react-loop",
+      "title": "ReAct：推理与行动循环的原理及从零实现",
+      "description": "理解 Thought-Action-Observation 循环，用 Java 从零实现一个带终止条件的 ReAct Agent。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M2 核心范式",
+      "year": 2026,
+      "published": "2026-02-08"
+    },
+    {
+      "slug": "agent-06-plan-and-execute",
+      "title": "Plan-and-Execute 与任务分解：含 Plan 模式",
+      "description": "对比 ReAct 与 Plan-and-Execute，讲清任务分解、计划校验与动态重规划。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M2 核心范式",
+      "year": 2026,
+      "published": "2026-02-20"
+    },
+    {
+      "slug": "agent-07-reflection-self-critique",
+      "title": "Reflection / Self-Critique 与 Agent 自修正",
+      "description": "介绍反思、自我批评与修正循环，给出避免无限自纠的工程约束和示例。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M2 核心范式",
+      "year": 2026,
+      "published": "2026-03-02"
+    },
+    {
+      "slug": "agent-08-agent-loop-state-hitl",
+      "title": "Agent Loop、状态机、暂停恢复与 Human-in-the-loop",
+      "description": "用状态机建模 Agent 生命周期，实现可持久化、可暂停恢复与人工介入的控制流。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M2 核心范式",
+      "year": 2026,
+      "published": "2026-03-11"
+    },
+    {
+      "slug": "agent-09-tool-retry-timeout-idempotency",
+      "title": "多步工具调用：错误重试、超时、熔断与幂等",
+      "description": "为多步工具调用加上超时、重试退避、熔断和幂等键，保证 Agent 执行可靠。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M2 核心范式",
+      "year": 2026,
+      "published": "2026-03-22"
+    },
+    {
+      "slug": "agent-10-context-engineering",
+      "title": "上下文工程：裁剪、摘要、压缩与 Prompt Cache",
+      "description": "讲清上下文预算管理、历史裁剪、滚动摘要与 Prompt Cache 的命中优化。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M3 上下文与记忆",
+      "year": 2026,
+      "published": "2026-03-30"
+    },
+    {
+      "slug": "agent-11-session-memory-persistence",
+      "title": "会话记忆与持久化：Java 存储设计",
+      "description": "设计多轮会话记忆模型，用 Java 与关系库/Redis 实现持久化与恢复。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M3 上下文与记忆",
+      "year": 2026,
+      "published": "2026-04-11"
+    },
+    {
+      "slug": "agent-12-rag-basics",
+      "title": "RAG 基础：切分、Embedding、向量检索与重排",
+      "description": "从文档切分、Embedding 到向量检索和重排，搭建完整 RAG 基础链路。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M3 上下文与记忆",
+      "year": 2026,
+      "published": "2026-04-21"
+    },
+    {
+      "slug": "agent-13-enterprise-rag-production-eval",
+      "title": "企业知识库 RAG 生产化与评测",
+      "description": "讨论权限过滤、增量索引、混合检索、幻觉控制与 RAG 评测体系。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M3 上下文与记忆",
+      "year": 2026,
+      "published": "2026-04-30"
+    },
+    {
+      "slug": "agent-14-mcp-java-spring",
+      "title": "MCP（Model Context Protocol）原理与 Java/Spring 实战",
+      "description": "讲清 MCP 的 Host/Client/Server 架构与传输方式，动手实现 Java MCP 工具服务。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M4 协议与工具生态",
+      "year": 2026,
+      "published": "2026-05-11"
+    },
+    {
+      "slug": "agent-15-tool-design-permission-sandbox",
+      "title": "工具设计规范、权限控制与沙箱",
+      "description": "总结工具命名、参数 Schema、最小权限、审批流与执行沙箱的设计规范。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M4 协议与工具生态",
+      "year": 2026,
+      "published": "2026-05-19"
+    },
+    {
+      "slug": "agent-16-ag-ui-a2a-protocols",
+      "title": "AG-UI / A2A 等 Agent 交互协议",
+      "description": "对比 AG-UI 与 A2A 的定位、消息模型和互操作方式，理解 Agent 协议生态。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M4 协议与工具生态",
+      "year": 2026,
+      "published": "2026-05-31"
+    },
+    {
+      "slug": "agent-17-browser-code-executor-workflow-tools",
+      "title": "浏览器、代码执行器与工作流工具集成",
+      "description": "讲解浏览器自动化、代码执行器与工作流工具的接入方式及安全边界。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M4 协议与工具生态",
+      "year": 2026,
+      "published": "2026-06-10"
+    },
+    {
+      "slug": "agent-18-spring-ai-chatclient-advisor",
+      "title": "Spring AI 入门：ChatClient、Advisor 与流式输出",
+      "description": "用 Spring AI 构建第一个对话服务，掌握 ChatClient、Advisor 与 SSE 流式输出。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M5 Java Agent 技术栈",
+      "year": 2026,
+      "published": "2026-06-19"
+    },
+    {
+      "slug": "agent-19-spring-ai-tool-rag-mcp",
+      "title": "Spring AI Tool Calling / RAG / MCP 实战",
+      "description": "把工具调用、向量检索和 MCP 客户端串起来，完成一个企业级 Spring AI 示例。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M5 Java Agent 技术栈",
+      "year": 2026,
+      "published": "2026-06-30"
+    },
+    {
+      "slug": "agent-20-langchain4j-agent",
+      "title": "LangChain4j 核心 API 与 Agent 实战",
+      "description": "掌握 LangChain4j 的 AiServices、工具、记忆与 RAG API，并实现一个业务 Agent。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M5 Java Agent 技术栈",
+      "year": 2026,
+      "published": "2026-07-08"
+    },
+    {
+      "slug": "agent-21-java-service-agent-async-sse",
+      "title": "Java 服务集成 Agent：异步、SSE、超时、限流与容错",
+      "description": "在既有 Java 服务中集成 Agent，处理好异步任务、SSE、超时、限流与降级。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M5 Java Agent 技术栈",
+      "year": 2026,
+      "published": "2026-07-20"
+    },
+    {
+      "slug": "agent-22-agent-observability-token-cost",
+      "title": "Agent 可观测性：Tracing、日志与 Token 成本治理",
+      "description": "建立 Agent 的链路追踪、结构化日志和 Token 成本归集与预算控制。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M5 Java Agent 技术栈",
+      "year": 2026,
+      "published": "2026-07-30"
+    },
+    {
+      "slug": "agent-23-workflow-dag-queue-state-machine",
+      "title": "工作流编排：DAG、队列、状态机与持久化执行",
+      "description": "用 DAG、任务队列和持久化状态机编排复杂 Agent 工作流，保证可恢复。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M6 高级模式",
+      "year": 2026,
+      "published": "2026-08-08"
+    },
+    {
+      "slug": "agent-24-multi-agent-supervisor-swarm",
+      "title": "多 Agent 协作：Supervisor、Swarm、角色分工与辩论",
+      "description": "比较 Supervisor、Swarm 等协作拓扑，给出角色分工和通信协议设计。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M6 高级模式",
+      "year": 2026,
+      "published": "2026-08-19"
+    },
+    {
+      "slug": "agent-25-long-running-background-agent",
+      "title": "长任务 / 后台 Agent 与定时任务",
+      "description": "设计长时运行 Agent 的任务拆分、检查点、定时调度与失败恢复机制。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M6 高级模式",
+      "year": 2026,
+      "published": "2026-08-27"
+    },
+    {
+      "slug": "agent-26-long-term-memory-personalization",
+      "title": "长期记忆与个性化",
+      "description": "设计长期记忆的抽取、存储、检索、遗忘与个性化注入策略，让 Agent 越用越懂用户。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M6 高级模式",
+      "year": 2026,
+      "published": "2026-09-08"
+    },
+    {
+      "slug": "agent-27-coding-agent-design-security",
+      "title": "Coding Agent / 代码执行 Agent 设计与安全",
+      "description": "拆解编码 Agent 的上下文收集、补丁生成与验证闭环，并守住执行安全。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M6 高级模式",
+      "year": 2026,
+      "published": "2026-09-18"
+    },
+    {
+      "slug": "agent-28-prompt-injection-hallucination-guardrails",
+      "title": "Prompt Injection、幻觉、越权与防护",
+      "description": "识别提示注入、工具越权和幻觉风险，构建输入输出护栏与最小权限防线。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M7 质量安全评测",
+      "year": 2026,
+      "published": "2026-09-27"
+    },
+    {
+      "slug": "agent-29-agent-evaluation-golden-set",
+      "title": "Agent 评测：Golden Set、LLM-as-judge 与回归测试",
+      "description": "建立可重复的 Agent 评测体系，覆盖黄金集、自动评分、轨迹检查和回归门禁。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M7 质量安全评测",
+      "year": 2026,
+      "published": "2026-10-08"
+    },
+    {
+      "slug": "agent-30-sandbox-redaction-audit-compliance",
+      "title": "安全沙箱、数据脱敏、审计与合规",
+      "description": "从沙箱隔离、敏感数据脱敏到审计留痕，梳理 Agent 上线的安全合规清单。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M7 质量安全评测",
+      "year": 2026,
+      "published": "2026-10-16"
+    },
+    {
+      "slug": "agent-31-production-monitoring-degrade-rollback",
+      "title": "生产监控、降级、回滚与配额治理",
+      "description": "设计 Agent 生产监控指标、降级开关、灰度回滚与租户配额治理方案。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M7 质量安全评测",
+      "year": 2026,
+      "published": "2026-10-28"
+    },
+    {
+      "slug": "agent-32-project-java-knowledge-base-qa",
+      "title": "实战：Java 知识库问答 Agent",
+      "description": "完整实现一个面向 Java 团队的知识库问答 Agent，覆盖索引、检索、工具与评测。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M8 实战与求职",
+      "year": 2026,
+      "published": "2026-11-07"
+    },
+    {
+      "slug": "agent-33-project-ops-ticket-automation",
+      "title": "实战：运维 / 工单自动化 Agent",
+      "description": "实现运维工单分类、信息补全、审批与自动处置的 Agent 工作流及安全控制。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M8 实战与求职",
+      "year": 2026,
+      "published": "2026-11-16"
+    },
+    {
+      "slug": "agent-34-project-data-analysis-report",
+      "title": "实战：数据分析 / 报表 Agent",
+      "description": "实现自然语言转 SQL、结果校验与报表生成的 Agent，并处理只读与权限问题。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M8 实战与求职",
+      "year": 2026,
+      "published": "2026-11-27"
+    },
+    {
+      "slug": "agent-35-portfolio-architecture-evolution",
+      "title": "作品集与架构演进：从后端到 Agent 工程师",
+      "description": "规划 Agent 作品集与项目叙事，讲清从后端架构演进到 Agent 架构的路径。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M8 实战与求职",
+      "year": 2026,
+      "published": "2026-12-05"
+    },
+    {
+      "slug": "agent-36-interview-system-design-roadmap",
+      "title": "面试题库、系统设计题与后续学习路线",
+      "description": "整理 Agent 工程师高频面试题、系统设计题框架与持续学习路线图。",
+      "category": "Agent",
+      "tags": [
+        "Agent"
+      ],
+      "series": "M8 实战与求职",
+      "year": 2026,
+      "published": "2026-12-17"
+    }
+  ]
+}

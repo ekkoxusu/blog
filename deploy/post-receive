@@ -4,9 +4,8 @@
 # 安装（服务器上执行一次）：ln -s ../../deploy/post-receive .git/hooks/post-receive
 set -euo pipefail
 
-# 钩子运行时 GIT_DIR 指向 .git，先记下工作区位置再清掉它
-toplevel=$(git rev-parse --show-toplevel)
+# 本文件通过软链接挂在 .git/hooks 下：按真实路径反推仓库根目录，不依赖钩子运行时的 cwd 和 GIT_DIR
+cd "$(dirname "$(dirname "$(readlink -f "$0")")")"
 unset GIT_DIR GIT_WORK_TREE
-cd "$toplevel"
 
 bash deploy/deploy.sh --no-pull

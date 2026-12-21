@@ -17,7 +17,11 @@ fi
 pnpm install --frozen-lockfile
 python3 api/blog_api.py publish
 
-# 让 API 进程加载最新代码（已安装 systemd 服务时）
-if systemctl cat su-blog-api.service >/dev/null 2>&1; then
+# 已安装 systemd 服务时：unit 文件有更新就同步过去，然后重启让 API 加载最新代码
+if [ -f /etc/systemd/system/su-blog-api.service ]; then
+	if ! sudo cmp -s deploy/su-blog-api.service /etc/systemd/system/su-blog-api.service; then
+		sudo cp deploy/su-blog-api.service /etc/systemd/system/su-blog-api.service
+		sudo systemctl daemon-reload
+	fi
 	sudo systemctl restart su-blog-api
 fi

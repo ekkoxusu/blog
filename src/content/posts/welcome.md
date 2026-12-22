@@ -5,6 +5,7 @@ description: 这里是溯的博客，一个记录个人工具、实验与作品�
 tags: [随笔, 站点]
 category: 随笔
 draft: false
+pinned: true
 ---
 
 欢迎来到「溯的博客」。

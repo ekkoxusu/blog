@@ -1,6 +1,7 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { sortPinnedFirst } from "@utils/pin-sort.ts";
 import { getCategoryUrl } from "@utils/url-utils.ts";
 
 // // Retrieve posts and sort them by publication date
@@ -30,6 +31,10 @@ export async function getSortedPosts() {
 	}
 
 	return sorted;
+}
+// 首页列表：置顶文章优先，其余保持日期倒序（归档/RSS/上下篇仍用 getSortedPosts）
+export async function getHomePosts() {
+	return sortPinnedFirst(await getSortedPosts());
 }
 export type PostForList = {
 	slug: string;

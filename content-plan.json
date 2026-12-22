@@ -47,7 +47,7 @@
       ]
     }
   },
-  "count": 70,
+  "count": 69,
   "articles": [
     {
       "slug": "java-concurrency-01-thread-jmm",
@@ -894,18 +894,6 @@
       "series": "M8 实战与求职",
       "year": 2026,
       "published": "2026-11-27"
-    },
-    {
-      "slug": "agent-36-interview-system-design-roadmap",
-      "title": "面试题库、系统设计题与后续学习路线",
-      "description": "整理 Agent 工程师高频面试题、系统设计题框架与持续学习路线图。",
-      "category": "Agent",
-      "tags": [
-        "Agent"
-      ],
-      "series": "M8 实战与求职",
-      "year": 2026,
-      "published": "2026-12-17"
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 内容自检：70 篇计划新文 + 100 篇掘金改写 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
+// 内容自检：69 篇计划新文 + 100 篇掘金改写 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
 // 分类/标签、日期序列与间隔、字数、参考来源、本地/外链图片、重复标题等。
 // 失败以非零码退出；成功打印统计摘要。
 import fs from "node:fs";
@@ -151,7 +151,7 @@ function checkLinksAndRefs(slug, info, { minRefs = 2, maxRefs = 4, minHan = 2000
 	}
 }
 
-// 1) 70 篇计划文章
+// 1) 69 篇计划文章
 for (const p of plan) {
 	const info = parsed.get(p.slug);
 	if (!info) {
@@ -243,7 +243,7 @@ else {
 	if (!daily.body.includes("Seedance") || !daily.body.includes("3FS")) fail("ai-daily-2026-12-21.md: 正文内容疑似被改动");
 }
 
-// 5) 精确数量检查（防意外清空/覆盖）：70 篇计划 + 100 篇掘金改写 + 4 旧博客 + welcome + ai-daily = 176
+// 5) 精确数量检查（防意外清空/覆盖）：69 篇计划 + 100 篇掘金改写 + 4 旧博客 + welcome + ai-daily = 175
 const juejinPlan = JSON.parse(fs.readFileSync(path.join(ROOT, "juejin-plan.json"), "utf8"));
 const juejinSlugs = (juejinPlan.articles || []).map((a) => a.slug);
 if (juejinPlan.articles?.length !== 100) fail(`掘金计划文章数应为 100，实际 ${juejinPlan.articles?.length}`);
@@ -255,19 +255,19 @@ for (const s of expectedSlugs) if (!parsed.has(s)) fail(`缺少文章: ${s}.md`)
 const extra = [...slugs].filter((s) => !expectedSlugs.has(s));
 if (extra.length) fail(`存在未在计划中的文章文件: ${extra.join(", ")}`);
 
-// 6) 数量与分类/标签统计断言：34 Agent + 36 Java = 70 新文，加旧博客/welcome/ai-daily 共 76
+// 6) 数量与分类/标签统计断言：33 Agent + 36 Java = 69 新文，加旧博客/welcome/ai-daily 共 75（连同 100 篇掘金改写共 175）
 const byCategory = {};
 const byTag = {};
 for (const p of plan) {
 	byCategory[p.category] = (byCategory[p.category] || 0) + 1;
 	for (const t of p.tags) byTag[t] = (byTag[t] || 0) + 1;
 }
-if (plan.length !== 70) fail(`计划文章数应为 70，实际 ${plan.length}`);
-if (parsed.size !== 176) fail(`文章总数应为 176（70 计划 + 100 掘金 + 4 旧博客 + welcome + ai-daily），实际 ${parsed.size}`);
-for (const [cat, n] of Object.entries({ Java: 18, JVM: 9, MySQL: 9, Agent: 34 })) {
+if (plan.length !== 69) fail(`计划文章数应为 69，实际 ${plan.length}`);
+if (parsed.size !== 175) fail(`文章总数应为 175（69 计划 + 100 掘金 + 4 旧博客 + welcome + ai-daily），实际 ${parsed.size}`);
+for (const [cat, n] of Object.entries({ Java: 18, JVM: 9, MySQL: 9, Agent: 33 })) {
 	if (byCategory[cat] !== n) fail(`分类 ${cat} 应为 ${n} 篇，实际 ${byCategory[cat] ?? 0}`);
 }
-for (const [tag, n] of Object.entries({ Java: 18, 高并发: 9, 高可用: 9, JVM: 9, MySQL: 9, Agent: 34 })) {
+for (const [tag, n] of Object.entries({ Java: 18, 高并发: 9, 高可用: 9, JVM: 9, MySQL: 9, Agent: 33 })) {
 	if (byTag[tag] !== n) fail(`标签 ${tag} 应为 ${n} 篇，实际 ${byTag[tag] ?? 0}`);
 }
 

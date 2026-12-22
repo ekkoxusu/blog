@@ -92,7 +92,7 @@ for (const f of allPosts) {
 		allTitles.get(data.title).push(f);
 	}
 }
-if (allPosts.length !== 176) fail(`文章总数应为 176（76 旧 + 100 新），实际 ${allPosts.length}`);
+if (allPosts.length !== 175) fail(`文章总数应为 175（75 旧 + 100 新），实际 ${allPosts.length}`);
 
 // 2) 新文章文件集合与 slug/标题唯一性
 const juejinFiles = allPosts.filter((f) => /^juejin-.*\.md$/.test(f));
@@ -362,4 +362,4 @@ console.log(
 		`源图 ${(imagesManifest.sourceBytes / 1048576).toFixed(1)}MB → 重制 ${(imagesManifest.outputBytes / 1048576).toFixed(1)}MB`
 );
 console.log(`GIF: ${gifRecords.length} 个全部经 PIL 回读可解码；帧数(原→新): ${gifRecords.map((r) => `${r.origFrames}→${r.outFrames}`).join(", ")}`);
-console.log("日期全局唯一: 176 篇文章发布时间无重复；来源声明/占位符/本地图片/无外链/无 hash 引用断言全部通过");
+console.log("日期全局唯一: 175 篇文章发布时间无重复；来源声明/占位符/本地图片/无外链/无 hash 引用断言全部通过");

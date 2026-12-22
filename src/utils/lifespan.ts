@@ -9,6 +9,35 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 const MINUTE_MS = 60 * 1000;
 
+export type LifeStatus = "past" | "current" | "future";
+
+export interface LifeProgress {
+	total: number;
+	completed: number;
+	currentIndex: number;
+	future: number;
+	statuses: LifeStatus[];
+}
+
+// 80 个点对应第 1..80 年：已满周岁为 past，当前所在年为 current，其余为 future
+export function lifeProgress(nowMs: number): LifeProgress {
+	let completed = 0;
+	while (
+		completed < LIFESPAN_YEARS &&
+		shiftYearsForward(BIRTH_EPOCH_MS, completed + 1) <= nowMs
+	) {
+		completed++;
+	}
+	const currentIndex = completed < LIFESPAN_YEARS ? completed : -1;
+	const statuses: LifeStatus[] = Array.from(
+		{ length: LIFESPAN_YEARS },
+		(_, i) =>
+			i < completed ? "past" : i === currentIndex ? "current" : "future",
+	);
+	const future = statuses.filter((status) => status === "future").length;
+	return { total: LIFESPAN_YEARS, completed, currentIndex, future, statuses };
+}
+
 export interface LifespanRemaining {
 	years: number;
 	days: number;

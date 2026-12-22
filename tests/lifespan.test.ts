@@ -4,6 +4,7 @@ import {
 	BIRTH_EPOCH_MS,
 	formatCountdown,
 	LIFESPAN_YEARS,
+	lifeProgress,
 	remainingLifespan,
 	TARGET_EPOCH_MS,
 } from "../src/utils/lifespan.ts";
@@ -185,4 +186,109 @@ test("打印固定时刻 2026-12-21 00:00 (Asia/Shanghai) 的结果", () => {
 	const got = remainingLifespan(now);
 	assert.ok(got);
 	console.log(`2026-12-21T00:00:00+08:00 -> ${formatCountdown(got)}`);
+});
+
+// 独立对照：逐个周年时刻比较 now，得到已满周岁数
+function expectedCompleted(nowMs: number): number {
+	const anniversaries = Array.from({ length: LIFESPAN_YEARS + 1 }, (_, k) => {
+		const d = new Date(BIRTH_EPOCH_MS);
+		d.setUTCFullYear(d.getUTCFullYear() + k);
+		return d.getTime();
+	});
+	return anniversaries.filter((ms) => ms <= nowMs).length - 1;
+}
+
+function assertProgressMatches(nowMs: number) {
+	const got = lifeProgress(nowMs);
+	const completed = expectedCompleted(nowMs);
+	const currentIndex =
+		completed < LIFESPAN_YEARS ? completed : -1;
+	assert.equal(got.total, LIFESPAN_YEARS);
+	assert.equal(got.completed, completed);
+	assert.equal(got.currentIndex, currentIndex);
+	assert.equal(got.statuses.length, LIFESPAN_YEARS);
+	const counts = { past: 0, current: 0, future: 0 };
+	for (const [i, status] of got.statuses.entries()) {
+		counts[status]++;
+		const expectedStatus =
+			i < completed ? "past" : i === currentIndex ? "current" : "future";
+		assert.equal(status, expectedStatus, `index ${i} at ${nowMs}`);
+	}
+	assert.equal(counts.past, completed);
+	assert.equal(counts.current, currentIndex === -1 ? 0 : 1);
+	assert.equal(counts.future, got.future);
+	assert.equal(counts.past + counts.current + counts.future, LIFESPAN_YEARS);
+}
+
+test("lifeProgress 在固定时刻与独立逐年计数一致", () => {
+	const instants = [
+		BIRTH_EPOCH_MS,
+		at(1995, 7, 25, 0, 0, 1),
+		at(2024, 2, 29, 12),
+		at(2026, 7, 24, 23, 59, 59), // 31 岁生日前一秒
+		at(2026, 7, 25), // 31 岁生日当天 0 点
+		at(2026, 12, 21),
+		at(2026, 12, 22),
+		at(2074, 7, 25),
+		at(2075, 7, 24, 23, 59, 59),
+		TARGET_EPOCH_MS - 1000,
+		TARGET_EPOCH_MS,
+		TARGET_EPOCH_MS + 1000,
+	];
+	for (const now of instants) assertProgressMatches(now);
+});
+
+test("lifeProgress 关键节点", () => {
+	// 出生时：第 1 个点（索引 0）是当前年，其余未来
+	const birth = lifeProgress(BIRTH_EPOCH_MS);
+	assert.equal(birth.completed, 0);
+	assert.equal(birth.currentIndex, 0);
+	assert.equal(birth.future, LIFESPAN_YEARS - 1);
+	assert.equal(birth.statuses[0], "current");
+
+	// 31 岁生日前一日仍是 30 岁，生日当天 0 点整满 31
+	const before = lifeProgress(at(2026, 7, 24, 23, 59, 59));
+	assert.equal(before.completed, 30);
+	assert.equal(before.currentIndex, 30);
+	assert.equal(before.statuses[30], "current");
+	assert.equal(before.statuses[31], "future");
+
+	const birthday = lifeProgress(at(2026, 7, 25));
+	assert.equal(birthday.completed, 31);
+	assert.equal(birthday.currentIndex, 31);
+	assert.equal(birthday.statuses[30], "past");
+	assert.equal(birthday.statuses[31], "current");
+
+	// 2026-12-22：已过 31 年、当前 1、未来 48
+	const progress = lifeProgress(at(2026, 12, 22));
+	assert.equal(progress.completed, 31);
+	assert.equal(progress.currentIndex, 31);
+	assert.equal(progress.future, 48);
+	assert.equal(
+		progress.statuses.filter((s) => s === "past").length,
+		31,
+	);
+	assert.equal(
+		progress.statuses.filter((s) => s === "current").length,
+		1,
+	);
+	assert.equal(
+		progress.statuses.filter((s) => s === "future").length,
+		48,
+	);
+
+	// 79 -> 80：最后一秒最后一个点是当前，目标时刻及之后全部 past
+	const beforeTarget = lifeProgress(TARGET_EPOCH_MS - 1000);
+	assert.equal(beforeTarget.completed, 79);
+	assert.equal(beforeTarget.currentIndex, 79);
+	assert.equal(beforeTarget.future, 0);
+	assert.equal(beforeTarget.statuses[79], "current");
+
+	for (const now of [TARGET_EPOCH_MS, TARGET_EPOCH_MS + 1]) {
+		const done = lifeProgress(now);
+		assert.equal(done.completed, 80);
+		assert.equal(done.currentIndex, -1);
+		assert.equal(done.future, 0);
+		assert.ok(done.statuses.every((s) => s === "past"));
+	}
 });

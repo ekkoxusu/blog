@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 确定性内容计划：生成 2024 Java（36 篇）与 2026 Agent（35 篇）发布日期并断言约束。
+// 确定性内容计划：生成 2024 Java（36 篇）与 2026 Agent（34 篇）发布日期并断言约束。
 // 用法：node scripts/content-plan.mjs [--write]
 //   --write 把计划写入仓库根目录 content-plan.json（默认只打印）
 import fs from "node:fs";
@@ -79,7 +79,6 @@ const mysql = [
 
 const agentModules = [
 	["M1 基础认知", [
-		["agent-01-from-java-to-agent-engineer", "从 Java 开发到 Agent 工程师：能力地图与学习路线", "为 Java 开发者画出 Agent 工程师能力地图，给出 35 篇体系的学习路径与阶段目标。"],
 		["agent-02-llm-basics-tokens-context", "LLM 基础：Token、上下文窗口、采样参数、成本与延迟", "用工程视角理解 Token、上下文窗口、采样参数，以及成本和延迟的估算方法。"],
 		["agent-03-prompt-engineering-structured-output", "Prompt Engineering 与结构化输出", "系统讲解提示词设计、少样本示例与 JSON Schema 结构化输出在 Java 里的落地。"],
 		["agent-04-function-calling-tool-use", "Function Calling / Tool Use 原理与 Java 实现", "拆解工具调用的协议流程，用 Java 手写一个可扩展的 Tool Registry 与调度器。"],
@@ -139,7 +138,7 @@ const javaSeries = [
 ];
 
 const dates2024 = buildDates(START_2024, GAP_CYCLE_2024, 36);
-// 保留原 36 槽日期序列，跳过已删除的 agent-35 槽位，使后续 agent-36 原日期不变
+// 保留原 36 槽日期序列，跳过已删除的 agent-01、agent-35 槽位，其余文章保持原日期
 const dates2026 = buildDates(START_2026, GAP_CYCLE_2026, 36);
 
 const plan = [];
@@ -152,8 +151,8 @@ for (const [series, category, tags, articles] of javaSeries) {
 idx = 0;
 for (const [module, articles] of agentModules) {
 	for (const [slug, title, description] of articles) {
-		// agent-35 已删除：idx=34 起跳过其原日期槽位
-		const published = dates2026[idx < 34 ? idx : idx + 1];
+		// agent-01、agent-35 已删除：跳过原第 1、35 槽位
+		const published = dates2026[idx < 33 ? idx + 1 : idx + 2];
 		plan.push({ slug, title, description, category: "Agent", tags: ["Agent"], series: module, year: 2026, published });
 		idx++;
 	}
@@ -163,13 +162,13 @@ function assert(cond, message) {
 	if (!cond) throw new Error(`content-plan 校验失败：${message}`);
 }
 
-assert(plan.length === 71, `总篇数应为 71，实际 ${plan.length}`);
-assert(new Set(plan.map((p) => p.slug)).size === 71, "slug 必须唯一");
-assert(new Set(plan.map((p) => p.title)).size === 71, "标题必须唯一");
+assert(plan.length === 70, `总篇数应为 70，实际 ${plan.length}`);
+assert(new Set(plan.map((p) => p.slug)).size === 70, "slug 必须唯一");
+assert(new Set(plan.map((p) => p.title)).size === 70, "标题必须唯一");
 
 for (const year of [2024, 2026]) {
 	const items = plan.filter((p) => p.year === year);
-	const expectedCount = year === 2024 ? 36 : 35;
+	const expectedCount = year === 2024 ? 36 : 34;
 	assert(items.length === expectedCount, `${year} 年应为 ${expectedCount} 篇`);
 	for (let i = 0; i < items.length; i++) {
 		const p = items[i];
@@ -215,7 +214,7 @@ if (isMain) {
 			console.log(`${String(i + 1).padStart(2, "0")} ${p.published} gap=${gap.padStart(2)} ${p.category.padEnd(5)} ${p.slug}`);
 		});
 	}
-	console.log(`\nOK: 71 篇计划通过所有日期/间隔/唯一性/描述长度断言${write ? `，已写入 ${path.relative(ROOT, PLAN_FILE)}` : ""}`);
+	console.log(`\nOK: 70 篇计划通过所有日期/间隔/唯一性/描述长度断言${write ? `，已写入 ${path.relative(ROOT, PLAN_FILE)}` : ""}`);
 }
 
 export { plan, assert };

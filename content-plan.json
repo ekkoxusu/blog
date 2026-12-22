@@ -47,7 +47,7 @@
       ]
     }
   },
-  "count": 71,
+  "count": 70,
   "articles": [
     {
       "slug": "java-concurrency-01-thread-jmm",
@@ -498,18 +498,6 @@
       "series": "MySQL 深入",
       "year": 2024,
       "published": "2024-12-03"
-    },
-    {
-      "slug": "agent-01-from-java-to-agent-engineer",
-      "title": "从 Java 开发到 Agent 工程师：能力地图与学习路线",
-      "description": "为 Java 开发者画出 Agent 工程师能力地图，给出 35 篇体系的学习路径与阶段目标。",
-      "category": "Agent",
-      "tags": [
-        "Agent"
-      ],
-      "series": "M1 基础认知",
-      "year": 2026,
-      "published": "2026-01-01"
     },
     {
       "slug": "agent-02-llm-basics-tokens-context",

@@ -185,7 +185,7 @@ for (const art of plan.articles) {
 	stats.hanMin = Math.min(stats.hanMin, han);
 	stats.hanMax = Math.max(stats.hanMax, han);
 	stats.hanSum += han;
-	if (han < 300) fail(`${file}: 正文汉字数过少 (${han})`);
+	if (han < 800) fail(`${file}: 正文汉字数不足 800 (${han})`);
 
 	// 本地图片
 	const mdImgs = [...body.matchAll(/!\[([^\]]*)\]\(\s*(\/[^)\s]+)\s*\)/g)].map((m) => m[2]);

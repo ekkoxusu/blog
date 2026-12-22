@@ -1,5 +1,4 @@
 ---
-import LifeCountdown from "@components/LifeCountdown.astro";
 import ProjectTimeline from "@components/ProjectTimeline.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
@@ -12,6 +11,5 @@ const groups = groupByYear(projects);
 ---
 
 <MainGridLayout title={i18n(I18nKey.projects)} description="溯做过的一些工具、实验与作品，按时间线整理。">
-    <LifeCountdown />
     <ProjectTimeline groups={groups} unit="个作品" />
 </MainGridLayout>

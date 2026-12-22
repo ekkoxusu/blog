@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 内容自检：72 篇新文 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
+// 内容自检：71 篇新文 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
 // 分类/标签、日期序列与间隔、字数、参考来源、本地/外链图片、重复标题等。
 // 失败以非零码退出；成功打印统计摘要。
 import fs from "node:fs";
@@ -151,7 +151,7 @@ function checkLinksAndRefs(slug, info, { minRefs = 2, maxRefs = 4, minHan = 2000
 	}
 }
 
-// 1) 72 篇计划文章
+// 1) 71 篇计划文章
 for (const p of plan) {
 	const info = parsed.get(p.slug);
 	if (!info) {
@@ -233,7 +233,7 @@ else {
 	const { file, data } = welcome;
 	checkCommon("welcome", welcome, "welcome");
 	if (data.category !== "随笔") fail(`${file}: welcome category 应为 "随笔"`);
-	if (data.published !== "2026-12-21") fail(`${file}: welcome published 应为 2026-12-21`);
+	if (data.published !== "2023-10-21") fail(`${file}: welcome published 应为 2023-10-21`);
 }
 const daily = parsed.get("ai-daily-2026-12-21");
 if (!daily) fail("缺少 ai-daily-2026-12-21.md（服务器已有文章，必须保留）");
@@ -249,18 +249,28 @@ for (const s of expectedSlugs) if (!parsed.has(s)) fail(`缺少文章: ${s}.md`)
 const extra = [...slugs].filter((s) => !expectedSlugs.has(s));
 if (extra.length) fail(`存在未在计划中的文章文件: ${extra.join(", ")}`);
 
-if (errors.length) {
-	console.error(`\n内容校验失败，共 ${errors.length} 个问题：`);
-	for (const e of errors) console.error(`- ${e}`);
-	process.exit(1);
-}
-
+// 6) 数量与分类/标签统计断言：35 Agent + 36 Java = 71 新文，加旧博客/welcome/ai-daily 共 77
 const byCategory = {};
 const byTag = {};
 for (const p of plan) {
 	byCategory[p.category] = (byCategory[p.category] || 0) + 1;
 	for (const t of p.tags) byTag[t] = (byTag[t] || 0) + 1;
 }
+if (plan.length !== 71) fail(`计划文章数应为 71，实际 ${plan.length}`);
+if (parsed.size !== 77) fail(`文章总数应为 77，实际 ${parsed.size}`);
+for (const [cat, n] of Object.entries({ Java: 18, JVM: 9, MySQL: 9, Agent: 35 })) {
+	if (byCategory[cat] !== n) fail(`分类 ${cat} 应为 ${n} 篇，实际 ${byCategory[cat] ?? 0}`);
+}
+for (const [tag, n] of Object.entries({ Java: 18, 高并发: 9, 高可用: 9, JVM: 9, MySQL: 9, Agent: 35 })) {
+	if (byTag[tag] !== n) fail(`标签 ${tag} 应为 ${n} 篇，实际 ${byTag[tag] ?? 0}`);
+}
+
+if (errors.length) {
+	console.error(`\n内容校验失败，共 ${errors.length} 个问题：`);
+	for (const e of errors) console.error(`- ${e}`);
+	process.exit(1);
+}
+
 const hanCounts = plan.map((p) => countHan(parsed.get(p.slug).body));
 console.log("内容校验通过 ✓");
 console.log(`文章总数: ${parsed.size}（新文 ${plan.length} + 旧博客 ${oldPosts.length} + welcome 1 + ai-daily 1）`);

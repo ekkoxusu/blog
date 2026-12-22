@@ -47,7 +47,7 @@
       ]
     }
   },
-  "count": 72,
+  "count": 71,
   "articles": [
     {
       "slug": "java-concurrency-01-thread-jmm",
@@ -502,7 +502,7 @@
     {
       "slug": "agent-01-from-java-to-agent-engineer",
       "title": "从 Java 开发到 Agent 工程师：能力地图与学习路线",
-      "description": "为 Java 开发者画出 Agent 工程师能力地图，给出 36 篇体系的学习路径与阶段目标。",
+      "description": "为 Java 开发者画出 Agent 工程师能力地图，给出 35 篇体系的学习路径与阶段目标。",
       "category": "Agent",
       "tags": [
         "Agent"
@@ -906,18 +906,6 @@
       "series": "M8 实战与求职",
       "year": 2026,
       "published": "2026-11-27"
-    },
-    {
-      "slug": "agent-35-portfolio-architecture-evolution",
-      "title": "作品集与架构演进：从后端到 Agent 工程师",
-      "description": "规划 Agent 作品集与项目叙事，讲清从后端架构演进到 Agent 架构的路径。",
-      "category": "Agent",
-      "tags": [
-        "Agent"
-      ],
-      "series": "M8 实战与求职",
-      "year": 2026,
-      "published": "2026-12-05"
     },
     {
       "slug": "agent-36-interview-system-design-roadmap",

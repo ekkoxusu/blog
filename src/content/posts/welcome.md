@@ -1,6 +1,6 @@
 ---
 title: 欢迎来到溯的博客
-published: 2026-12-21
+published: 2023-10-21
 description: 这里是溯的博客，一个记录个人工具、实验与作品的地方。
 tags: [随笔, 站点]
 category: 随笔

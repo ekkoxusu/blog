@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 确定性内容计划：生成 2024 Java（36 篇）与 2026 Agent（36 篇）发布日期并断言约束。
+// 确定性内容计划：生成 2024 Java（36 篇）与 2026 Agent（35 篇）发布日期并断言约束。
 // 用法：node scripts/content-plan.mjs [--write]
 //   --write 把计划写入仓库根目录 content-plan.json（默认只打印）
 import fs from "node:fs";
@@ -79,7 +79,7 @@ const mysql = [
 
 const agentModules = [
 	["M1 基础认知", [
-		["agent-01-from-java-to-agent-engineer", "从 Java 开发到 Agent 工程师：能力地图与学习路线", "为 Java 开发者画出 Agent 工程师能力地图，给出 36 篇体系的学习路径与阶段目标。"],
+		["agent-01-from-java-to-agent-engineer", "从 Java 开发到 Agent 工程师：能力地图与学习路线", "为 Java 开发者画出 Agent 工程师能力地图，给出 35 篇体系的学习路径与阶段目标。"],
 		["agent-02-llm-basics-tokens-context", "LLM 基础：Token、上下文窗口、采样参数、成本与延迟", "用工程视角理解 Token、上下文窗口、采样参数，以及成本和延迟的估算方法。"],
 		["agent-03-prompt-engineering-structured-output", "Prompt Engineering 与结构化输出", "系统讲解提示词设计、少样本示例与 JSON Schema 结构化输出在 Java 里的落地。"],
 		["agent-04-function-calling-tool-use", "Function Calling / Tool Use 原理与 Java 实现", "拆解工具调用的协议流程，用 Java 手写一个可扩展的 Tool Registry 与调度器。"],
@@ -127,7 +127,6 @@ const agentModules = [
 		["agent-32-project-java-knowledge-base-qa", "实战：Java 知识库问答 Agent", "完整实现一个面向 Java 团队的知识库问答 Agent，覆盖索引、检索、工具与评测。"],
 		["agent-33-project-ops-ticket-automation", "实战：运维 / 工单自动化 Agent", "实现运维工单分类、信息补全、审批与自动处置的 Agent 工作流及安全控制。"],
 		["agent-34-project-data-analysis-report", "实战：数据分析 / 报表 Agent", "实现自然语言转 SQL、结果校验与报表生成的 Agent，并处理只读与权限问题。"],
-		["agent-35-portfolio-architecture-evolution", "作品集与架构演进：从后端到 Agent 工程师", "规划 Agent 作品集与项目叙事，讲清从后端架构演进到 Agent 架构的路径。"],
 		["agent-36-interview-system-design-roadmap", "面试题库、系统设计题与后续学习路线", "整理 Agent 工程师高频面试题、系统设计题框架与持续学习路线图。"],
 	]],
 ];
@@ -140,6 +139,7 @@ const javaSeries = [
 ];
 
 const dates2024 = buildDates(START_2024, GAP_CYCLE_2024, 36);
+// 保留原 36 槽日期序列，跳过已删除的 agent-35 槽位，使后续 agent-36 原日期不变
 const dates2026 = buildDates(START_2026, GAP_CYCLE_2026, 36);
 
 const plan = [];
@@ -152,7 +152,10 @@ for (const [series, category, tags, articles] of javaSeries) {
 idx = 0;
 for (const [module, articles] of agentModules) {
 	for (const [slug, title, description] of articles) {
-		plan.push({ slug, title, description, category: "Agent", tags: ["Agent"], series: module, year: 2026, published: dates2026[idx++] });
+		// agent-35 已删除：idx=34 起跳过其原日期槽位
+		const published = dates2026[idx < 34 ? idx : idx + 1];
+		plan.push({ slug, title, description, category: "Agent", tags: ["Agent"], series: module, year: 2026, published });
+		idx++;
 	}
 }
 
@@ -160,13 +163,14 @@ function assert(cond, message) {
 	if (!cond) throw new Error(`content-plan 校验失败：${message}`);
 }
 
-assert(plan.length === 72, `总篇数应为 72，实际 ${plan.length}`);
-assert(new Set(plan.map((p) => p.slug)).size === 72, "slug 必须唯一");
-assert(new Set(plan.map((p) => p.title)).size === 72, "标题必须唯一");
+assert(plan.length === 71, `总篇数应为 71，实际 ${plan.length}`);
+assert(new Set(plan.map((p) => p.slug)).size === 71, "slug 必须唯一");
+assert(new Set(plan.map((p) => p.title)).size === 71, "标题必须唯一");
 
 for (const year of [2024, 2026]) {
 	const items = plan.filter((p) => p.year === year);
-	assert(items.length === 36, `${year} 年应为 36 篇`);
+	const expectedCount = year === 2024 ? 36 : 35;
+	assert(items.length === expectedCount, `${year} 年应为 ${expectedCount} 篇`);
 	for (let i = 0; i < items.length; i++) {
 		const p = items[i];
 		assert(p.published.startsWith(`${year}-`), `${p.slug} 日期不在 ${year} 年`);
@@ -211,7 +215,7 @@ if (isMain) {
 			console.log(`${String(i + 1).padStart(2, "0")} ${p.published} gap=${gap.padStart(2)} ${p.category.padEnd(5)} ${p.slug}`);
 		});
 	}
-	console.log(`\nOK: 72 篇计划通过所有日期/间隔/唯一性/描述长度断言${write ? `，已写入 ${path.relative(ROOT, PLAN_FILE)}` : ""}`);
+	console.log(`\nOK: 71 篇计划通过所有日期/间隔/唯一性/描述长度断言${write ? `，已写入 ${path.relative(ROOT, PLAN_FILE)}` : ""}`);
 }
 
 export { plan, assert };

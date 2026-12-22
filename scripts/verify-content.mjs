@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 内容自检：70 篇新文 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
+// 内容自检：70 篇计划新文 + 100 篇掘金改写 + 4 篇旧博客 + welcome + ai-daily 的存在性、frontmatter、
 // 分类/标签、日期序列与间隔、字数、参考来源、本地/外链图片、重复标题等。
 // 失败以非零码退出；成功打印统计摘要。
 import fs from "node:fs";
@@ -243,8 +243,14 @@ else {
 	if (!daily.body.includes("Seedance") || !daily.body.includes("3FS")) fail("ai-daily-2026-12-21.md: 正文内容疑似被改动");
 }
 
-// 5) 精确数量检查（防意外清空/覆盖）
-const expectedSlugs = new Set([...plan.map((p) => p.slug), ...oldPosts.map((o) => o.slug), "welcome", "ai-daily-2026-12-21"]);
+// 5) 精确数量检查（防意外清空/覆盖）：70 篇计划 + 100 篇掘金改写 + 4 旧博客 + welcome + ai-daily = 176
+const juejinPlan = JSON.parse(fs.readFileSync(path.join(ROOT, "juejin-plan.json"), "utf8"));
+const juejinSlugs = (juejinPlan.articles || []).map((a) => a.slug);
+if (juejinPlan.articles?.length !== 100) fail(`掘金计划文章数应为 100，实际 ${juejinPlan.articles?.length}`);
+for (const a of juejinPlan.articles || []) {
+	if (!a.slug || a.slug === a.prefix || !/^[a-z0-9-]+$/.test(a.slug)) fail(`掘金计划 slug 未同步或不合法: ${a.id} -> ${a.slug}`);
+}
+const expectedSlugs = new Set([...plan.map((p) => p.slug), ...juejinSlugs, ...oldPosts.map((o) => o.slug), "welcome", "ai-daily-2026-12-21"]);
 for (const s of expectedSlugs) if (!parsed.has(s)) fail(`缺少文章: ${s}.md`);
 const extra = [...slugs].filter((s) => !expectedSlugs.has(s));
 if (extra.length) fail(`存在未在计划中的文章文件: ${extra.join(", ")}`);
@@ -257,7 +263,7 @@ for (const p of plan) {
 	for (const t of p.tags) byTag[t] = (byTag[t] || 0) + 1;
 }
 if (plan.length !== 70) fail(`计划文章数应为 70，实际 ${plan.length}`);
-if (parsed.size !== 76) fail(`文章总数应为 76，实际 ${parsed.size}`);
+if (parsed.size !== 176) fail(`文章总数应为 176（70 计划 + 100 掘金 + 4 旧博客 + welcome + ai-daily），实际 ${parsed.size}`);
 for (const [cat, n] of Object.entries({ Java: 18, JVM: 9, MySQL: 9, Agent: 34 })) {
 	if (byCategory[cat] !== n) fail(`分类 ${cat} 应为 ${n} 篇，实际 ${byCategory[cat] ?? 0}`);
 }
@@ -273,7 +279,7 @@ if (errors.length) {
 
 const hanCounts = plan.map((p) => countHan(parsed.get(p.slug).body));
 console.log("内容校验通过 ✓");
-console.log(`文章总数: ${parsed.size}（新文 ${plan.length} + 旧博客 ${oldPosts.length} + welcome 1 + ai-daily 1）`);
+console.log(`文章总数: ${parsed.size}（新文 ${plan.length} + 掘金改写 ${juejinSlugs.length} + 旧博客 ${oldPosts.length} + welcome 1 + ai-daily 1）`);
 console.log("新文分类统计:", JSON.stringify(byCategory));
 console.log("新文标签统计:", JSON.stringify(byTag));
 console.log(`新文正文汉字数: min=${Math.min(...hanCounts)} max=${Math.max(...hanCounts)} avg=${Math.round(hanCounts.reduce((a, b) => a + b, 0) / hanCounts.length)}`);

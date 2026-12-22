@@ -1,0 +1,996 @@
+{
+  "rule": {
+    "window": "各书 mtime 次日 ~ mtime+1年（含边界）",
+    "order": "严格按章节顺序递增",
+    "spacing": "窗口内均匀分布，冲突就近前后微调，全局日期唯一",
+    "slug": "juejin-<book>-<NN>-<ai-kebab-slug>"
+  },
+  "books": [
+    {
+      "key": "seckill",
+      "bookSlug": "seckill",
+      "prefix": "juejin-seckill",
+      "dirName": "高并发秒杀的设计精要与实现",
+      "title": "高并发秒杀的设计精要与实现",
+      "author": "秦二爷",
+      "category": "秒杀",
+      "mtime": "2024-02-04",
+      "window": [
+        "2024-02-05",
+        "2025-02-04"
+      ],
+      "count": 19,
+      "sourceImages": 175,
+      "sourceGifs": 1,
+      "themeTags": [
+        "秒杀",
+        "高并发"
+      ]
+    },
+    {
+      "key": "distributed",
+      "bookSlug": "distributed",
+      "prefix": "juejin-distributed-lock",
+      "dirName": "Hello，分布式锁",
+      "title": "Hello，分布式锁",
+      "author": "编程界的小學生",
+      "category": "分布式",
+      "mtime": "2023-07-05",
+      "window": [
+        "2023-07-06",
+        "2024-07-05"
+      ],
+      "count": 17,
+      "sourceImages": 44,
+      "sourceGifs": 0,
+      "themeTags": [
+        "分布式",
+        "分布式锁"
+      ]
+    },
+    {
+      "key": "redis",
+      "bookSlug": "redis",
+      "prefix": "juejin-redis-deep",
+      "dirName": "Redis 深度历险：核心原理与应用实践",
+      "title": "Redis 深度历险：核心原理与应用实践",
+      "author": "老錢",
+      "category": "Redis",
+      "mtime": "2023-05-15",
+      "window": [
+        "2023-05-16",
+        "2024-05-15"
+      ],
+      "count": 45,
+      "sourceImages": 139,
+      "sourceGifs": 13,
+      "themeTags": [
+        "Redis"
+      ]
+    },
+    {
+      "key": "framework",
+      "bookSlug": "framework",
+      "prefix": "juejin-springboot-middleware",
+      "dirName": "SpringBoot 中间件设计和开发",
+      "title": "SpringBoot 中间件设计和开发",
+      "author": "小傅哥",
+      "category": "框架",
+      "mtime": "2023-05-22",
+      "window": [
+        "2023-05-23",
+        "2024-05-22"
+      ],
+      "count": 19,
+      "sourceImages": 71,
+      "sourceGifs": 0,
+      "themeTags": [
+        "框架",
+        "SpringBoot"
+      ]
+    }
+  ],
+  "count": 100,
+  "articles": [
+    {
+      "id": "seckill-01",
+      "book": "seckill",
+      "chapter": 1,
+      "published": "2024-02-23",
+      "prefix": "juejin-seckill-01",
+      "slug": "juejin-seckill-01-why-learn-flash-sale-architecture",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-02",
+      "book": "seckill",
+      "chapter": 2,
+      "published": "2024-03-13",
+      "prefix": "juejin-seckill-02",
+      "slug": "juejin-seckill-02-seckill-goals-and-challenges",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-03",
+      "book": "seckill",
+      "chapter": 3,
+      "published": "2024-03-31",
+      "prefix": "juejin-seckill-03",
+      "slug": "juejin-seckill-03-seckill-architecture-six-principles",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-04",
+      "book": "seckill",
+      "chapter": 4,
+      "published": "2024-04-19",
+      "prefix": "juejin-seckill-04",
+      "slug": "juejin-seckill-04-flash-sale-architecture-design",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-05",
+      "book": "seckill",
+      "chapter": 5,
+      "published": "2024-05-07",
+      "prefix": "juejin-seckill-05",
+      "slug": "juejin-seckill-05-flash-sale-environment-setup",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-06",
+      "book": "seckill",
+      "chapter": 6,
+      "published": "2024-05-25",
+      "prefix": "juejin-seckill-06",
+      "slug": "juejin-seckill-06-flash-sale-domain-design",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-07",
+      "book": "seckill",
+      "chapter": 7,
+      "published": "2024-06-13",
+      "prefix": "juejin-seckill-07",
+      "slug": "juejin-seckill-07-local-distributed-cache-design",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-08",
+      "book": "seckill",
+      "chapter": 8,
+      "published": "2024-06-30",
+      "prefix": "juejin-seckill-08",
+      "slug": "juejin-seckill-08-flash-sale-stock-deduction-sync-order",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-09",
+      "book": "seckill",
+      "chapter": 9,
+      "published": "2024-07-18",
+      "prefix": "juejin-seckill-09",
+      "slug": "juejin-seckill-09-rate-limiting-sentinel-flashsale",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-10",
+      "book": "seckill",
+      "chapter": 10,
+      "published": "2024-08-06",
+      "prefix": "juejin-seckill-10",
+      "slug": "juejin-seckill-10-full-link-pressure-testing-practice",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-11",
+      "book": "seckill",
+      "chapter": 11,
+      "published": "2024-08-24",
+      "prefix": "juejin-seckill-11",
+      "slug": "juejin-seckill-11-async-order-queue-task-closure",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-12",
+      "book": "seckill",
+      "chapter": 12,
+      "published": "2024-09-11",
+      "prefix": "juejin-seckill-12",
+      "slug": "juejin-seckill-12-observability-log-governance-seckill",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-13",
+      "book": "seckill",
+      "chapter": 13,
+      "published": "2024-09-29",
+      "prefix": "juejin-seckill-13",
+      "slug": "juejin-seckill-13-sharding-bucketing-seckill",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-14",
+      "book": "seckill",
+      "chapter": 14,
+      "published": "2024-10-18",
+      "prefix": "juejin-seckill-14",
+      "slug": "juejin-seckill-14-seckill-security-risk-control",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-15",
+      "book": "seckill",
+      "chapter": 15,
+      "published": "2024-11-06",
+      "prefix": "juejin-seckill-15",
+      "slug": "juejin-seckill-15-cluster-gateway-sentinel-swarm-deploy",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-16",
+      "book": "seckill",
+      "chapter": 16,
+      "published": "2024-11-23",
+      "prefix": "juejin-seckill-16",
+      "slug": "juejin-seckill-16-seckill-architecture-review",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-17",
+      "book": "seckill",
+      "chapter": 17,
+      "published": "2024-12-11",
+      "prefix": "juejin-seckill-17",
+      "slug": "juejin-seckill-17-seckill-source-code-quickstart-guide",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-18",
+      "book": "seckill",
+      "chapter": 18,
+      "published": "2024-12-30",
+      "prefix": "juejin-seckill-18",
+      "slug": "juejin-seckill-18-nacos-dynamic-config-flash-sale",
+      "slugReady": true
+    },
+    {
+      "id": "seckill-19",
+      "book": "seckill",
+      "chapter": 19,
+      "published": "2025-01-17",
+      "prefix": "juejin-seckill-19",
+      "slug": "juejin-seckill-19-flash-sale-mindmap-review",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-01",
+      "book": "distributed",
+      "chapter": 1,
+      "published": "2023-07-26",
+      "prefix": "juejin-distributed-lock-01",
+      "slug": "juejin-distributed-lock-01-distributed-lock-opening",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-02",
+      "book": "distributed",
+      "chapter": 2,
+      "published": "2023-08-16",
+      "prefix": "juejin-distributed-lock-02",
+      "slug": "juejin-distributed-lock-02-learning-methodology-for-java-engineers",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-03",
+      "book": "distributed",
+      "chapter": 3,
+      "published": "2023-09-05",
+      "prefix": "juejin-distributed-lock-03",
+      "slug": "juejin-distributed-lock-03-what-is-distributed-lock-basics",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-04",
+      "book": "distributed",
+      "chapter": 4,
+      "published": "2023-09-25",
+      "prefix": "juejin-distributed-lock-04",
+      "slug": "juejin-distributed-lock-04-mysql-distributed-lock-design",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-05",
+      "book": "distributed",
+      "chapter": 5,
+      "published": "2023-10-15",
+      "prefix": "juejin-distributed-lock-05",
+      "slug": "juejin-distributed-lock-05-redis-distributed-lock-core-principles",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-06",
+      "book": "distributed",
+      "chapter": 6,
+      "published": "2023-11-05",
+      "prefix": "juejin-distributed-lock-06",
+      "slug": "juejin-distributed-lock-06-redisson-lock-lua-internals",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-07",
+      "book": "distributed",
+      "chapter": 7,
+      "published": "2023-11-25",
+      "prefix": "juejin-distributed-lock-07",
+      "slug": "juejin-distributed-lock-07-redisson-watchdog-lock-renewal",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-08",
+      "book": "distributed",
+      "chapter": 8,
+      "published": "2023-12-15",
+      "prefix": "juejin-distributed-lock-08",
+      "slug": "juejin-distributed-lock-08-redis-distributed-fair-lock",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-09",
+      "book": "distributed",
+      "chapter": 9,
+      "published": "2024-01-06",
+      "prefix": "juejin-distributed-lock-09",
+      "slug": "juejin-distributed-lock-09-redis-distributed-read-write-lock-design",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-10",
+      "book": "distributed",
+      "chapter": 10,
+      "published": "2024-01-26",
+      "prefix": "juejin-distributed-lock-10",
+      "slug": "juejin-distributed-lock-10-redisson-readwrite-lock-internals",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-11",
+      "book": "distributed",
+      "chapter": 11,
+      "published": "2024-02-15",
+      "prefix": "juejin-distributed-lock-11",
+      "slug": "juejin-distributed-lock-11-redisson-multilock-source-analysis",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-12",
+      "book": "distributed",
+      "chapter": 12,
+      "published": "2024-03-05",
+      "prefix": "juejin-distributed-lock-12",
+      "slug": "juejin-distributed-lock-12-redisson-redlock-internals",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-13",
+      "book": "distributed",
+      "chapter": 13,
+      "published": "2024-03-27",
+      "prefix": "juejin-distributed-lock-13",
+      "slug": "juejin-distributed-lock-13-zookeeper-distributed-lock-curator",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-14",
+      "book": "distributed",
+      "chapter": 14,
+      "published": "2024-04-15",
+      "prefix": "juejin-distributed-lock-14",
+      "slug": "juejin-distributed-lock-14-curator-semaphore-distributed-rate-limiter",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-15",
+      "book": "distributed",
+      "chapter": 15,
+      "published": "2024-05-05",
+      "prefix": "juejin-distributed-lock-15",
+      "slug": "juejin-distributed-lock-15-redis-distributed-countdownlatch",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-16",
+      "book": "distributed",
+      "chapter": 16,
+      "published": "2024-05-26",
+      "prefix": "juejin-distributed-lock-16",
+      "slug": "juejin-distributed-lock-16-distributed-lock-summary-guide",
+      "slugReady": true
+    },
+    {
+      "id": "distributed-17",
+      "book": "distributed",
+      "chapter": 17,
+      "published": "2024-06-15",
+      "prefix": "juejin-distributed-lock-17",
+      "slug": "juejin-distributed-lock-17-hello-distributed-lock-epilogue",
+      "slugReady": true
+    },
+    {
+      "id": "redis-01",
+      "book": "redis",
+      "chapter": 1,
+      "published": "2023-05-24",
+      "prefix": "juejin-redis-deep-01",
+      "slug": "juejin-redis-deep-01-redis-use-cases-and-roadmap",
+      "slugReady": true
+    },
+    {
+      "id": "redis-02",
+      "book": "redis",
+      "chapter": 2,
+      "published": "2023-06-01",
+      "prefix": "juejin-redis-deep-02",
+      "slug": "juejin-redis-deep-02-redis-core-data-structures",
+      "slugReady": true
+    },
+    {
+      "id": "redis-03",
+      "book": "redis",
+      "chapter": 3,
+      "published": "2023-06-09",
+      "prefix": "juejin-redis-deep-03",
+      "slug": "juejin-redis-deep-03-redis-distributed-lock-deep-dive",
+      "slugReady": true
+    },
+    {
+      "id": "redis-04",
+      "book": "redis",
+      "chapter": 4,
+      "published": "2023-06-17",
+      "prefix": "juejin-redis-deep-04",
+      "slug": "juejin-redis-deep-04-redis-delay-queue-design",
+      "slugReady": true
+    },
+    {
+      "id": "redis-05",
+      "book": "redis",
+      "chapter": 5,
+      "published": "2023-06-25",
+      "prefix": "juejin-redis-deep-05",
+      "slug": "juejin-redis-deep-05-redis-bitmap-in-depth",
+      "slugReady": true
+    },
+    {
+      "id": "redis-06",
+      "book": "redis",
+      "chapter": 6,
+      "published": "2023-07-03",
+      "prefix": "juejin-redis-deep-06",
+      "slug": "juejin-redis-deep-06-redis-hyperloglog-uv-counting",
+      "slugReady": true
+    },
+    {
+      "id": "redis-07",
+      "book": "redis",
+      "chapter": 7,
+      "published": "2023-07-11",
+      "prefix": "juejin-redis-deep-07",
+      "slug": "juejin-redis-deep-07-redis-bloom-filter-guide",
+      "slugReady": true
+    },
+    {
+      "id": "redis-08",
+      "book": "redis",
+      "chapter": 8,
+      "published": "2023-07-18",
+      "prefix": "juejin-redis-deep-08",
+      "slug": "juejin-redis-deep-08-redis-zset-simple-rate-limiter",
+      "slugReady": true
+    },
+    {
+      "id": "redis-09",
+      "book": "redis",
+      "chapter": 9,
+      "published": "2023-07-27",
+      "prefix": "juejin-redis-deep-09",
+      "slug": "juejin-redis-deep-09-redis-funnel-rate-limiting",
+      "slugReady": true
+    },
+    {
+      "id": "redis-10",
+      "book": "redis",
+      "chapter": 10,
+      "published": "2023-08-03",
+      "prefix": "juejin-redis-deep-10",
+      "slug": "juejin-redis-deep-10-redis-geohash-nearby-search",
+      "slugReady": true
+    },
+    {
+      "id": "redis-11",
+      "book": "redis",
+      "chapter": 11,
+      "published": "2023-08-11",
+      "prefix": "juejin-redis-deep-11",
+      "slug": "juejin-redis-deep-11-redis-scan-cursor-rehash-bigkeys",
+      "slugReady": true
+    },
+    {
+      "id": "redis-12",
+      "book": "redis",
+      "chapter": 12,
+      "published": "2023-08-19",
+      "prefix": "juejin-redis-deep-12",
+      "slug": "juejin-redis-deep-12-redis-single-thread-io-model",
+      "slugReady": true
+    },
+    {
+      "id": "redis-13",
+      "book": "redis",
+      "chapter": 13,
+      "published": "2023-08-27",
+      "prefix": "juejin-redis-deep-13",
+      "slug": "juejin-redis-deep-13-redis-resp-protocol-deep-dive",
+      "slugReady": true
+    },
+    {
+      "id": "redis-14",
+      "book": "redis",
+      "chapter": 14,
+      "published": "2023-09-04",
+      "prefix": "juejin-redis-deep-14",
+      "slug": "juejin-redis-deep-14-redis-persistence-snapshot-aof",
+      "slugReady": true
+    },
+    {
+      "id": "redis-15",
+      "book": "redis",
+      "chapter": 15,
+      "published": "2023-09-12",
+      "prefix": "juejin-redis-deep-15",
+      "slug": "juejin-redis-deep-15-redis-pipeline-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-16",
+      "book": "redis",
+      "chapter": 16,
+      "published": "2023-09-20",
+      "prefix": "juejin-redis-deep-16",
+      "slug": "juejin-redis-deep-16-redis-transactions-watch-optimistic-lock",
+      "slugReady": true
+    },
+    {
+      "id": "redis-17",
+      "book": "redis",
+      "chapter": 17,
+      "published": "2023-09-28",
+      "prefix": "juejin-redis-deep-17",
+      "slug": "juejin-redis-deep-17-redis-pubsub-multicast",
+      "slugReady": true
+    },
+    {
+      "id": "redis-18",
+      "book": "redis",
+      "chapter": 18,
+      "published": "2023-10-06",
+      "prefix": "juejin-redis-deep-18",
+      "slug": "juejin-redis-deep-18-redis-memory-small-object-compression",
+      "slugReady": true
+    },
+    {
+      "id": "redis-19",
+      "book": "redis",
+      "chapter": 19,
+      "published": "2023-10-14",
+      "prefix": "juejin-redis-deep-19",
+      "slug": "juejin-redis-deep-19-redis-master-slave-replication",
+      "slugReady": true
+    },
+    {
+      "id": "redis-20",
+      "book": "redis",
+      "chapter": 20,
+      "published": "2023-10-22",
+      "prefix": "juejin-redis-deep-20",
+      "slug": "juejin-redis-deep-20-redis-sentinel-high-availability",
+      "slugReady": true
+    },
+    {
+      "id": "redis-21",
+      "book": "redis",
+      "chapter": 21,
+      "published": "2023-10-30",
+      "prefix": "juejin-redis-deep-21",
+      "slug": "juejin-redis-deep-21-codis-redis-cluster-proxy",
+      "slugReady": true
+    },
+    {
+      "id": "redis-22",
+      "book": "redis",
+      "chapter": 22,
+      "published": "2023-11-07",
+      "prefix": "juejin-redis-deep-22",
+      "slug": "juejin-redis-deep-22-redis-cluster-slots-migration-failover",
+      "slugReady": true
+    },
+    {
+      "id": "redis-23",
+      "book": "redis",
+      "chapter": 23,
+      "published": "2023-11-15",
+      "prefix": "juejin-redis-deep-23",
+      "slug": "juejin-redis-deep-23-redis-stream-consumer-group-guide",
+      "slugReady": true
+    },
+    {
+      "id": "redis-24",
+      "book": "redis",
+      "chapter": 24,
+      "published": "2023-11-22",
+      "prefix": "juejin-redis-deep-24",
+      "slug": "juejin-redis-deep-24-redis-info-command-diagnostics",
+      "slugReady": true
+    },
+    {
+      "id": "redis-25",
+      "book": "redis",
+      "chapter": 25,
+      "published": "2023-11-30",
+      "prefix": "juejin-redis-deep-25",
+      "slug": "juejin-redis-deep-25-redis-distributed-lock-redlock",
+      "slugReady": true
+    },
+    {
+      "id": "redis-26",
+      "book": "redis",
+      "chapter": 26,
+      "published": "2023-12-08",
+      "prefix": "juejin-redis-deep-26",
+      "slug": "juejin-redis-deep-26-redis-expiration-strategy",
+      "slugReady": true
+    },
+    {
+      "id": "redis-27",
+      "book": "redis",
+      "chapter": 27,
+      "published": "2023-12-16",
+      "prefix": "juejin-redis-deep-27",
+      "slug": "juejin-redis-deep-27-redis-lru-memory-eviction",
+      "slugReady": true
+    },
+    {
+      "id": "redis-28",
+      "book": "redis",
+      "chapter": 28,
+      "published": "2023-12-24",
+      "prefix": "juejin-redis-deep-28",
+      "slug": "juejin-redis-deep-28-redis-lazy-free-async-delete",
+      "slugReady": true
+    },
+    {
+      "id": "redis-29",
+      "book": "redis",
+      "chapter": 29,
+      "published": "2024-01-01",
+      "prefix": "juejin-redis-deep-29",
+      "slug": "juejin-redis-deep-29-elegant-jedis-pool-wrapper",
+      "slugReady": true
+    },
+    {
+      "id": "redis-30",
+      "book": "redis",
+      "chapter": 30,
+      "published": "2024-01-09",
+      "prefix": "juejin-redis-deep-30",
+      "slug": "juejin-redis-deep-30-redis-security-hardening-guide",
+      "slugReady": true
+    },
+    {
+      "id": "redis-31",
+      "book": "redis",
+      "chapter": 31,
+      "published": "2024-01-17",
+      "prefix": "juejin-redis-deep-31",
+      "slug": "juejin-redis-deep-31-redis-spiped-encrypted-proxy",
+      "slugReady": true
+    },
+    {
+      "id": "redis-32",
+      "book": "redis",
+      "chapter": 32,
+      "published": "2024-01-24",
+      "prefix": "juejin-redis-deep-32",
+      "slug": "juejin-redis-deep-32-redis-lua-script-execution-principle",
+      "slugReady": true
+    },
+    {
+      "id": "redis-33",
+      "book": "redis",
+      "chapter": 33,
+      "published": "2024-02-02",
+      "prefix": "juejin-redis-deep-33",
+      "slug": "juejin-redis-deep-33-redis-cli-hidden-tricks",
+      "slugReady": true
+    },
+    {
+      "id": "redis-34",
+      "book": "redis",
+      "chapter": 34,
+      "published": "2024-02-10",
+      "prefix": "juejin-redis-deep-34",
+      "slug": "juejin-redis-deep-34-redis-sds-string-encoding",
+      "slugReady": true
+    },
+    {
+      "id": "redis-35",
+      "book": "redis",
+      "chapter": 35,
+      "published": "2024-02-18",
+      "prefix": "juejin-redis-deep-35",
+      "slug": "juejin-redis-deep-35-redis-dict-incremental-rehash",
+      "slugReady": true
+    },
+    {
+      "id": "redis-36",
+      "book": "redis",
+      "chapter": 36,
+      "published": "2024-02-26",
+      "prefix": "juejin-redis-deep-36",
+      "slug": "juejin-redis-deep-36-redis-ziplist-intset-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-37",
+      "book": "redis",
+      "chapter": 37,
+      "published": "2024-03-06",
+      "prefix": "juejin-redis-deep-37",
+      "slug": "juejin-redis-deep-37-redis-quicklist-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-38",
+      "book": "redis",
+      "chapter": 38,
+      "published": "2024-03-14",
+      "prefix": "juejin-redis-deep-38",
+      "slug": "juejin-redis-deep-38-redis-skiplist-source-analysis",
+      "slugReady": true
+    },
+    {
+      "id": "redis-39",
+      "book": "redis",
+      "chapter": 39,
+      "published": "2024-03-20",
+      "prefix": "juejin-redis-deep-39",
+      "slug": "juejin-redis-deep-39-redis-listpack-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-40",
+      "book": "redis",
+      "chapter": 40,
+      "published": "2024-03-28",
+      "prefix": "juejin-redis-deep-40",
+      "slug": "juejin-redis-deep-40-redis-rax-radix-tree-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-41",
+      "book": "redis",
+      "chapter": 41,
+      "published": "2024-04-05",
+      "prefix": "juejin-redis-deep-41",
+      "slug": "juejin-redis-deep-41-redis-lfu-vs-lru",
+      "slugReady": true
+    },
+    {
+      "id": "redis-42",
+      "book": "redis",
+      "chapter": 42,
+      "published": "2024-04-13",
+      "prefix": "juejin-redis-deep-42",
+      "slug": "juejin-redis-deep-42-redis-lazyfree-bio-thread",
+      "slugReady": true
+    },
+    {
+      "id": "redis-43",
+      "book": "redis",
+      "chapter": 43,
+      "published": "2024-04-21",
+      "prefix": "juejin-redis-deep-43",
+      "slug": "juejin-redis-deep-43-redis-dict-iterator-rehash",
+      "slugReady": true
+    },
+    {
+      "id": "redis-44",
+      "book": "redis",
+      "chapter": 44,
+      "published": "2024-04-30",
+      "prefix": "juejin-redis-deep-44",
+      "slug": "juejin-redis-deep-44-redis-hyperloglog-internals",
+      "slugReady": true
+    },
+    {
+      "id": "redis-45",
+      "book": "redis",
+      "chapter": 45,
+      "published": "2024-05-08",
+      "prefix": "juejin-redis-deep-45",
+      "slug": "juejin-redis-deep-45-redis-advanced-learning-resources",
+      "slugReady": true
+    },
+    {
+      "id": "framework-01",
+      "book": "framework",
+      "chapter": 1,
+      "published": "2023-06-10",
+      "prefix": "juejin-springboot-middleware-01",
+      "slug": "juejin-springboot-middleware-01-what-is-middleware",
+      "slugReady": true
+    },
+    {
+      "id": "framework-02",
+      "book": "framework",
+      "chapter": 2,
+      "published": "2023-06-29",
+      "prefix": "juejin-springboot-middleware-02",
+      "slug": "juejin-springboot-middleware-02-spring-boot-middleware-study-guide",
+      "slugReady": true
+    },
+    {
+      "id": "framework-03",
+      "book": "framework",
+      "chapter": 3,
+      "published": "2023-07-17",
+      "prefix": "juejin-springboot-middleware-03",
+      "slug": "juejin-springboot-middleware-03-springboot-whitelist-starter-aop",
+      "slugReady": true
+    },
+    {
+      "id": "framework-04",
+      "book": "framework",
+      "chapter": 4,
+      "published": "2023-08-04",
+      "prefix": "juejin-springboot-middleware-04",
+      "slug": "juejin-springboot-middleware-04-spring-boot-hystrix-timeout-circuit-breaker",
+      "slugReady": true
+    },
+    {
+      "id": "framework-05",
+      "book": "framework",
+      "chapter": 5,
+      "published": "2023-08-22",
+      "prefix": "juejin-springboot-middleware-05",
+      "slug": "juejin-springboot-middleware-05-spring-boot-call-rate-limiter-starter",
+      "slugReady": true
+    },
+    {
+      "id": "framework-06",
+      "book": "framework",
+      "chapter": 6,
+      "published": "2023-09-10",
+      "prefix": "juejin-springboot-middleware-06",
+      "slug": "juejin-springboot-middleware-06-custom-method-interceptor-spring-boot-starter",
+      "slugReady": true
+    },
+    {
+      "id": "framework-07",
+      "book": "framework",
+      "chapter": 7,
+      "published": "2023-09-29",
+      "prefix": "juejin-springboot-middleware-07",
+      "slug": "juejin-springboot-middleware-07-orm-framework-core-design",
+      "slugReady": true
+    },
+    {
+      "id": "framework-08",
+      "book": "framework",
+      "chapter": 8,
+      "published": "2023-10-16",
+      "prefix": "juejin-springboot-middleware-08",
+      "slug": "juejin-springboot-middleware-08-orm-spring-factorybean-proxy",
+      "slugReady": true
+    },
+    {
+      "id": "framework-09",
+      "book": "framework",
+      "chapter": 9,
+      "published": "2023-11-03",
+      "prefix": "juejin-springboot-middleware-09",
+      "slug": "juejin-springboot-middleware-09-orm-springboot-starter-autoconfigure",
+      "slugReady": true
+    },
+    {
+      "id": "framework-10",
+      "book": "framework",
+      "chapter": 10,
+      "published": "2023-11-23",
+      "prefix": "juejin-springboot-middleware-10",
+      "slug": "juejin-springboot-middleware-10-elasticsearch-jdbc-query-engine",
+      "slugReady": true
+    },
+    {
+      "id": "framework-11",
+      "book": "framework",
+      "chapter": 11,
+      "published": "2023-12-10",
+      "prefix": "juejin-springboot-middleware-11",
+      "slug": "juejin-springboot-middleware-11-elasticsearch-springboot-starter-orm",
+      "slugReady": true
+    },
+    {
+      "id": "framework-12",
+      "book": "framework",
+      "chapter": 12,
+      "published": "2023-12-28",
+      "prefix": "juejin-springboot-middleware-12",
+      "slug": "juejin-springboot-middleware-12-spring-boot-rpc-framework",
+      "slugReady": true
+    },
+    {
+      "id": "framework-13",
+      "book": "framework",
+      "chapter": 13,
+      "published": "2024-01-15",
+      "prefix": "juejin-springboot-middleware-13",
+      "slug": "juejin-springboot-middleware-13-springboot-db-router-component",
+      "slugReady": true
+    },
+    {
+      "id": "framework-14",
+      "book": "framework",
+      "chapter": 14,
+      "published": "2024-02-03",
+      "prefix": "juejin-springboot-middleware-14",
+      "slug": "juejin-springboot-middleware-14-redis-spring-boot-starter-proxy",
+      "slugReady": true
+    },
+    {
+      "id": "framework-15",
+      "book": "framework",
+      "chapter": 15,
+      "published": "2024-02-21",
+      "prefix": "juejin-springboot-middleware-15",
+      "slug": "juejin-springboot-middleware-15-springboot-distributed-task-scheduling",
+      "slugReady": true
+    },
+    {
+      "id": "framework-16",
+      "book": "framework",
+      "chapter": 16,
+      "published": "2024-03-10",
+      "prefix": "juejin-springboot-middleware-16",
+      "slug": "juejin-springboot-middleware-16-asm-javaagent-monitoring",
+      "slugReady": true
+    },
+    {
+      "id": "framework-17",
+      "book": "framework",
+      "chapter": 17,
+      "published": "2024-03-29",
+      "prefix": "juejin-springboot-middleware-17",
+      "slug": "juejin-springboot-middleware-17-jvmti-non-invasive-monitoring",
+      "slugReady": true
+    },
+    {
+      "id": "framework-18",
+      "book": "framework",
+      "chapter": 18,
+      "published": "2024-04-16",
+      "prefix": "juejin-springboot-middleware-18",
+      "slug": "juejin-springboot-middleware-18-idea-plugin-bytecode-instrumentation-code-probe",
+      "slugReady": true
+    },
+    {
+      "id": "framework-19",
+      "book": "framework",
+      "chapter": 19,
+      "published": "2024-05-04",
+      "prefix": "juejin-springboot-middleware-19",
+      "slug": "juejin-springboot-middleware-19-spring-boot-middleware-afterword",
+      "slugReady": true
+    }
+  ]
+}

@@ -28,17 +28,20 @@ export const projects: Project[] = [
 		name: "FreeHand（SuAgent）",
 		description:
 			"AG-UI + OpenUI 可操作卡片与全量 React 前端 fork；The bitter lesson applied to agent harnesses",
+		icon: "/images/projects/freehand-icon.webp",
 		url: github("FreeHand"),
 	},
 	{
 		date: "2026-12-20",
 		name: "xhs-reader",
 		description: "小红书分享链接清爽阅读页",
+		icon: "/images/projects/xhs-reader-icon.webp",
 	},
 	{
 		date: "2026-11-17",
 		name: "Dejavu",
 		description: "网页操作录制为标准数据包供 AI Agent 复现",
+		icon: "/images/projects/dejavu-icon.webp",
 		url: github("Dejavu"),
 	},
 	{
@@ -46,18 +49,21 @@ export const projects: Project[] = [
 		name: "LinkSense",
 		description:
 			"The open-source alternative to WorkBuddy / ChatGPT Enterprise",
+		icon: "/images/projects/linksense-icon.webp",
 		url: github("LinkSense"),
 	},
 	{
 		date: "2026-11-12",
 		name: "web-edit",
 		description: "像改 PPT 一样改网页，可视化拖拽编辑 Ctrl+S 写回 HTML",
+		icon: "/images/projects/web-edit-icon.webp",
 		url: github("web-edit"),
 	},
 	{
 		date: "2026-11-10",
 		name: "BettaFish",
 		description: "微舆：多 Agent 舆情分析助手",
+		icon: "/images/projects/bettafish-icon.webp",
 		url: github("BettaFish"),
 	},
 	{
@@ -65,12 +71,14 @@ export const projects: Project[] = [
 		name: "edgeever",
 		description:
 			"AI-native knowledge base，Evernote/Obsidian alternative，instant sync + MCP",
+		icon: "/images/projects/edgeever-icon.webp",
 		url: github("edgeever"),
 	},
 	{
 		date: "2026-08-07",
 		name: "flash_chrome_plugin",
 		description: "浏览器摸鱼插件",
+		icon: "/images/projects/flash-chrome-plugin-icon.webp",
 		url: github("flash_chrome_plugin"),
 	},
 ];

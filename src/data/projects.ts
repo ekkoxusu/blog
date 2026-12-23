@@ -6,11 +6,23 @@ export interface Project {
 	description: string;
 	// 公开项目的链接；私有/未公开项目不填
 	url?: string;
+	// 可选：public 目录下的图标路径，例如 /images/projects/xxx.webp
+	icon?: string;
+	// 可选：技术栈/标签
+	tags?: string[];
 }
 
 const github = (repo: string) => `https://github.com/ekkoxusu/${repo}`;
 
 export const projects: Project[] = [
+	{
+		date: "2026-12-23",
+		name: "溯的扫帚",
+		description:
+			"原生 SwiftUI + AppKit 打造的 macOS 状态栏内存管理器：只显示已启用的桌面 App 与本地 node/java 开发服务，按 physical footprint 占比排序，悬停可一键退出/停止；设置里管理启用清单，开机自启默认关闭。",
+		icon: "/images/projects/su-broom-icon.webp",
+		tags: ["macOS", "Swift", "SwiftUI", "AppKit", "SMAppService"],
+	},
 	{
 		date: "2026-12-21",
 		name: "FreeHand（SuAgent）",

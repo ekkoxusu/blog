@@ -31,30 +31,9 @@ export const projects: Project[] = [
 		url: github("FreeHand"),
 	},
 	{
-		date: "2026-12-21",
-		name: "stock-web",
-		description: "A 股研究台：行情、持仓、回测、AI 评测与 MCP 能力",
-	},
-	{
 		date: "2026-12-20",
 		name: "xhs-reader",
 		description: "小红书分享链接清爽阅读页",
-	},
-	{
-		date: "2026-12-16",
-		name: "yiqiqu",
-		description: "一起取 MVP",
-	},
-	{
-		date: "2026-12-15",
-		name: "doAnything",
-		description: "DoAnything 前端与品牌页面",
-	},
-	{
-		date: "2026-12-11",
-		name: "open-webui",
-		description: "AI 界面 fork",
-		url: github("open-webui"),
 	},
 	{
 		date: "2026-11-17",

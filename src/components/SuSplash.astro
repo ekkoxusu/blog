@@ -1,0 +1,355 @@
+---
+import {
+	SU_GLYPH_VIEWBOX,
+	SU_REVEAL_STROKES,
+	SU_SILHOUETTE_PATH,
+} from "../data/su-glyph";
+---
+
+<div id="su-splash" class="su-splash" aria-hidden="true">
+	<div class="su-splash-veil"></div>
+	<svg
+		id="su-splash-svg"
+		class="su-splash-svg"
+		viewBox={SU_GLYPH_VIEWBOX}
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<linearGradient
+				id="su-splash-ink"
+				x1="22"
+				y1="28"
+				x2="192"
+				y2="198"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0%" style="stop-color: var(--su-ink-start)" />
+				<stop offset="68%" style="stop-color: var(--su-ink-mid)" />
+				<stop offset="100%" style="stop-color: var(--su-ink-end)" />
+			</linearGradient>
+			<radialGradient id="su-splash-glow" cx="50%" cy="50%" r="50%">
+				<stop offset="0%" stop-color="#e5a95c" stop-opacity="1" />
+				<stop offset="100%" stop-color="#d97757" stop-opacity="0" />
+			</radialGradient>
+			<mask
+				id="su-splash-mask"
+				maskUnits="userSpaceOnUse"
+				x="0"
+				y="0"
+				width="220"
+				height="220"
+			>
+				{
+					SU_REVEAL_STROKES.map((stroke) => (
+						<path
+							data-su-mask-path={stroke.index}
+							data-su-part={stroke.part}
+							d={stroke.d}
+							stroke="#ffffff"
+							stroke-width={stroke.width}
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							opacity="0"
+						/>
+					))
+				}
+			</mask>
+		</defs>
+
+		<g mask="url(#su-splash-mask)">
+			<path
+				d={SU_SILHOUETTE_PATH}
+				fill="url(#su-splash-ink)"
+				fill-rule="evenodd"
+			/>
+		</g>
+
+		<circle
+			id="su-splash-halo"
+			cx="23"
+			cy="72"
+			r="13"
+			fill="url(#su-splash-glow)"
+			opacity="0"
+		/>
+		<circle
+			id="su-splash-tip"
+			cx="23"
+			cy="72"
+			r="3.4"
+			style="fill: var(--su-nib-core)"
+			opacity="0"
+		/>
+	</svg>
+</div>
+
+<script>
+	const SPLASH_KEY = "su-blog.splashed";
+	const T_DRAW_START = 120;
+	const T_DRAW_BUDGET = 1680;
+	const T_HOLD = 320;
+	const T_FLY_DURATION = 760;
+	const T_SAFETY_TIMEOUT = 6000;
+	const PART_GAPS: Record<string, number> = {
+		main_flow: 32,
+		ni_dot: 24,
+		moon_flow: 56,
+	};
+
+	const seg = (t: number, a: number, b: number) =>
+		b <= a ? 1 : Math.min(1, Math.max(0, (t - a) / (b - a)));
+	const io3 = (k: number) =>
+		k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+	const out3 = (k: number) => 1 - (1 - k) ** 3;
+	const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+
+	interface StrokePlan {
+		path: SVGPathElement;
+		len: number;
+		start: number;
+		end: number;
+	}
+
+	let activeCleanup: (() => void) | null = null;
+
+	function prefersReducedMotion(): boolean {
+		return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+	}
+
+	function shouldPlayInitial(): boolean {
+		if (prefersReducedMotion()) return false;
+		const params = new URLSearchParams(window.location.search);
+		if (params.get("splash") === "1") return true;
+		if (navigator.webdriver) return false;
+		try {
+			if (sessionStorage.getItem(SPLASH_KEY)) return false;
+			sessionStorage.setItem(SPLASH_KEY, "1");
+		} catch {
+			// storage blocked: still play once
+		}
+		return true;
+	}
+
+	function startSplash(force = false) {
+		if (!force && !shouldPlayInitial()) {
+			document.documentElement.classList.remove("su-splash-pending");
+			return;
+		}
+		if (prefersReducedMotion()) {
+			document.documentElement.classList.remove("su-splash-pending");
+			return;
+		}
+
+		const overlay = document.getElementById("su-splash") as HTMLDivElement | null;
+		const veil = overlay?.querySelector(".su-splash-veil") as HTMLDivElement | null;
+		const svg = document.getElementById("su-splash-svg") as SVGSVGElement | null;
+		const tip = document.getElementById("su-splash-tip") as SVGCircleElement | null;
+		const halo = document.getElementById("su-splash-halo") as SVGCircleElement | null;
+		if (!overlay || !veil || !svg) {
+			document.documentElement.classList.remove("su-splash-pending");
+			return;
+		}
+
+		activeCleanup?.();
+
+		const maskPaths = Array.from(
+			svg.querySelectorAll<SVGPathElement>("[data-su-mask-path]"),
+		);
+		if (maskPaths.length === 0) {
+			document.documentElement.classList.remove("su-splash-pending");
+			return;
+		}
+
+		overlay.classList.add("is-active");
+		overlay.style.pointerEvents = "auto";
+		veil.style.opacity = "1";
+		svg.style.transform = "";
+		svg.style.opacity = "1";
+		tip?.setAttribute("opacity", "0");
+		halo?.setAttribute("opacity", "0");
+
+		const raw = maskPaths.map((path) => {
+			const len = Math.max(16, path.getTotalLength() || 80);
+			const part = path.dataset.suPart || "";
+			path.style.opacity = "0";
+			path.style.strokeDasharray = `${len} ${len + 32}`;
+			path.style.strokeDashoffset = `${len + 2}`;
+			// Slight sub-linear weight so cursive rivers glide briskly and dots stay crisp
+			return { path, len, part, weight: len ** 0.8 };
+		});
+
+		let totalGap = 0;
+		for (let i = 1; i < raw.length; i++) {
+			totalGap += PART_GAPS[raw[i].part] ?? 32;
+		}
+		const drawTimeAvailable = Math.max(700, T_DRAW_BUDGET - totalGap);
+		const totalWeight = raw.reduce((acc, item) => acc + item.weight, 0);
+
+		const schedule: StrokePlan[] = [];
+		let cursor = T_DRAW_START;
+		for (let i = 0; i < raw.length; i++) {
+			if (i > 0) {
+				cursor += PART_GAPS[raw[i].part] ?? 32;
+			}
+			const dur = (raw[i].weight / totalWeight) * drawTimeAvailable;
+			schedule.push({
+				path: raw[i].path,
+				len: raw[i].len,
+				start: cursor,
+				end: cursor + dur,
+			});
+			cursor += dur;
+		}
+
+		const T_DRAW_END = cursor;
+		const T_FLY_START = T_DRAW_END + T_HOLD;
+		const T_FLY_END = T_FLY_START + T_FLY_DURATION;
+
+		let done = false;
+		let rafId = 0;
+
+		const finish = () => {
+			if (done) return;
+			done = true;
+			cancelAnimationFrame(rafId);
+			window.clearTimeout(safetyTimer);
+			overlay.removeEventListener("pointerdown", skip);
+			window.removeEventListener("keydown", skip);
+			overlay.classList.remove("is-active");
+			document.documentElement.classList.remove("su-splash-pending");
+			svg.style.transform = "";
+			svg.style.opacity = "1";
+			veil.style.opacity = "1";
+			activeCleanup = null;
+		};
+
+		const safetyTimer = window.setTimeout(finish, T_SAFETY_TIMEOUT);
+
+		let flight: { from: DOMRect; to: DOMRect | null } | null = null;
+		const measureFlight = () => {
+			const from = svg.getBoundingClientRect();
+			const anchor = document.querySelector<HTMLElement>(
+				'[data-su-brand-anchor="profile"]',
+			);
+			if (!anchor) return { from, to: null };
+			const targetSvg = anchor.querySelector<SVGSVGElement>("svg") || anchor;
+			const to = targetSvg.getBoundingClientRect();
+			const inView =
+				to.width > 0 &&
+				to.height > 0 &&
+				to.right > 0 &&
+				to.left < window.innerWidth &&
+				to.bottom > 0 &&
+				to.top < window.innerHeight;
+			return { from, to: inView ? to : null };
+		};
+
+		let start = performance.now();
+		const skip = () => {
+			const elapsed = performance.now() - start;
+			if (elapsed < T_FLY_START) {
+				for (const item of schedule) {
+					item.path.style.opacity = "1";
+					item.path.style.strokeDashoffset = "0";
+				}
+				tip?.setAttribute("opacity", "0");
+				halo?.setAttribute("opacity", "0");
+				start = performance.now() - T_FLY_START;
+			}
+		};
+
+		overlay.addEventListener("pointerdown", skip);
+		window.addEventListener("keydown", skip, { once: true });
+		activeCleanup = finish;
+
+		const frame = (now: number) => {
+			if (done) return;
+			const t = now - start;
+
+			let activeTip: { x: number; y: number; alpha: number } | null = null;
+
+			for (const item of schedule) {
+				if (t <= item.start) {
+					item.path.style.opacity = "0";
+					item.path.style.strokeDashoffset = `${(item.len + 2).toFixed(2)}`;
+				} else if (t >= item.end) {
+					item.path.style.opacity = "1";
+					item.path.style.strokeDashoffset = "0";
+				} else {
+					const rawK = seg(t, item.start, item.end);
+					// Smooth S-curve for cursive brush momentum
+					const k = io3(rawK);
+					const drawn = item.len * k;
+					item.path.style.opacity = "1";
+					item.path.style.strokeDashoffset = `${(item.len - drawn).toFixed(2)}`;
+					const pt = item.path.getPointAtLength(Math.min(item.len, drawn));
+					const fadeIn = Math.min(1, rawK / 0.1);
+					const fadeOut = Math.min(1, (1 - rawK) / 0.12);
+					activeTip = { x: pt.x, y: pt.y, alpha: Math.min(fadeIn, fadeOut) };
+				}
+			}
+
+			if (tip && halo) {
+				if (activeTip && t < T_DRAW_END + 60) {
+					tip.setAttribute("cx", activeTip.x.toFixed(1));
+					tip.setAttribute("cy", activeTip.y.toFixed(1));
+					tip.setAttribute("opacity", (activeTip.alpha * 0.95).toFixed(3));
+					halo.setAttribute("cx", activeTip.x.toFixed(1));
+					halo.setAttribute("cy", activeTip.y.toFixed(1));
+					halo.setAttribute("opacity", (activeTip.alpha * 0.42).toFixed(3));
+				} else {
+					tip.setAttribute("opacity", "0");
+					halo.setAttribute("opacity", "0");
+				}
+			}
+
+			if (t >= T_FLY_START) {
+				if (!flight) {
+					flight = measureFlight();
+					overlay.style.pointerEvents = "none";
+				}
+				const k = io3(seg(t, T_FLY_START, T_FLY_END));
+				const { from, to } = flight;
+				if (to && from.width > 0) {
+					const scale = lerp(1, to.width / from.width, k);
+					const fromCx = from.left + from.width / 2;
+					const fromCy = from.top + from.height / 2;
+					const toCx = to.left + to.width / 2;
+					const toCy = to.top + to.height / 2;
+					const dx = lerp(0, toCx - fromCx, k);
+					const dy = lerp(0, toCy - fromCy, k);
+					svg.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${scale.toFixed(5)})`;
+				} else {
+					svg.style.opacity = (1 - k).toFixed(3);
+					svg.style.transform = `scale(${lerp(1, 0.94, k).toFixed(4)})`;
+				}
+				const veilAlpha = 1 - out3(seg(t, T_FLY_START + 40, T_FLY_END));
+				veil.style.opacity = veilAlpha.toFixed(3);
+
+				if (t >= T_FLY_END) {
+					finish();
+					return;
+				}
+			}
+
+			rafId = requestAnimationFrame(frame);
+		};
+
+		rafId = requestAnimationFrame(frame);
+	}
+
+	const globalWindow = window as Window & { __suSplashBound?: boolean };
+	if (!globalWindow.__suSplashBound) {
+		globalWindow.__suSplashBound = true;
+		window.addEventListener("su-splash:replay", () => startSplash(true));
+		document.addEventListener("click", (event) => {
+			const target = event.target as HTMLElement | null;
+			if (target?.closest("[data-su-splash-replay]")) {
+				startSplash(true);
+			}
+		});
+	}
+
+	startSplash(false);
+</script>

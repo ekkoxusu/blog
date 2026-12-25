@@ -150,3 +150,83 @@
     }
   }
 }
+
+/* ---------- 「溯」手绘签名与开屏动画 ---------- */
+:root {
+  --su-ink-start: #141416;
+  --su-ink-mid: #262422;
+  --su-ink-end: #c97b36;
+  --su-nib-core: #c97b36;
+}
+
+:root.dark {
+  --su-ink-start: #f2efe9;
+  --su-ink-mid: #dcd6cc;
+  --su-ink-end: #e5a95c;
+  --su-nib-core: #e5a95c;
+}
+
+.su-mark-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+.su-mark-svg {
+  display: block;
+}
+
+.su-mark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.su-mark-btn:hover {
+  transform: scale(1.06);
+  background-color: var(--btn-plain-bg-hover);
+}
+
+.su-mark-btn:active {
+  transform: scale(0.95);
+}
+
+.su-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+html.su-splash-pending .su-splash,
+.su-splash.is-active {
+  display: grid;
+  pointer-events: auto;
+}
+
+.su-splash-veil {
+  position: absolute;
+  inset: 0;
+  background-color: var(--page-bg);
+  will-change: opacity;
+}
+
+.su-splash-svg {
+  position: relative;
+  z-index: 1;
+  width: min(220px, 52vw);
+  height: auto;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}

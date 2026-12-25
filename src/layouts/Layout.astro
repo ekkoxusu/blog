@@ -8,6 +8,7 @@ import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import SuSplash from "@components/SuSplash.astro";
 import { profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
@@ -140,6 +141,16 @@ const bannerOffset =
 			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
 			offset = offset - offset % 4;
 			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+
+			// Anti-flash: synchronously mark splash pending before first paint when initial splash should play
+			try {
+				const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const forceSplash = new URLSearchParams(window.location.search).get('splash') === '1';
+				const notPlayed = !sessionStorage.getItem('su-blog.splashed');
+				if (!reduced && (forceSplash || (!navigator.webdriver && notPlayed))) {
+					document.documentElement.classList.add('su-splash-pending');
+				}
+			} catch {}
 		</script>
 		<style define:vars={{
 			configHue,
@@ -155,6 +166,7 @@ const bannerOffset =
 	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
 		  data-overlayscrollbars-initialize
 	>
+		<SuSplash></SuSplash>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 

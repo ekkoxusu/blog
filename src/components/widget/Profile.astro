@@ -3,6 +3,7 @@ import { Icon } from "astro-icon/components";
 import { profileConfig } from "../../config";
 import { url } from "../../utils/url-utils";
 import ImageWrapper from "../misc/ImageWrapper.astro";
+import SuMark from "../SuMark.astro";
 
 const config = profileConfig;
 ---
@@ -19,7 +20,18 @@ const config = profileConfig;
         <ImageWrapper src={config.avatar || ""} alt="Profile Image of the Author" class="mx-auto lg:w-full h-full lg:mt-0 "></ImageWrapper>
     </a>
     <div class="px-2">
-        <div class="font-bold text-xl text-center mb-1 dark:text-neutral-50 transition">{config.name}</div>
+        <div class="flex justify-center mb-1">
+            <button
+                type="button"
+                data-su-splash-replay
+                title="点击重播「溯」开屏动画"
+                aria-label={`${config.name}（点击重播开屏动画）`}
+                class="su-mark-btn"
+            >
+                <SuMark size={40} anchor="profile" idPrefix="su-profile" />
+                <span class="sr-only">{config.name}</span>
+            </button>
+        </div>
         <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div>
         <div class="text-center text-neutral-400 mb-2.5 transition">{config.bio}</div>
         <div class="flex flex-wrap gap-2 justify-center mb-1">

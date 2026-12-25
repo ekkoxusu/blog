@@ -1,0 +1,55 @@
+---
+import { SU_GLYPH_VIEWBOX, SU_SILHOUETTE_PATH } from "../data/su-glyph";
+
+interface Props {
+	size?: number;
+	anchor?: string;
+	class?: string;
+	idPrefix?: string;
+}
+
+const {
+	size = 42,
+	anchor,
+	class: className = "",
+	idPrefix = "su-mark",
+} = Astro.props;
+
+const gradId = `${idPrefix}-ink`;
+---
+
+<span
+	class:list={["su-mark-wrap", className]}
+	data-su-brand-anchor={anchor}
+>
+	<svg
+		viewBox={SU_GLYPH_VIEWBOX}
+		width={size}
+		height={size}
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+		role="img"
+		aria-label="溯"
+		class="su-mark-svg"
+	>
+		<defs>
+			<linearGradient
+				id={gradId}
+				x1="22"
+				y1="28"
+				x2="192"
+				y2="198"
+				gradientUnits="userSpaceOnUse"
+			>
+				<stop offset="0%" style="stop-color: var(--su-ink-start)" />
+				<stop offset="68%" style="stop-color: var(--su-ink-mid)" />
+				<stop offset="100%" style="stop-color: var(--su-ink-end)" />
+			</linearGradient>
+		</defs>
+		<path
+			d={SU_SILHOUETTE_PATH}
+			fill={`url(#${gradId})`}
+			fill-rule="evenodd"
+		/>
+	</svg>
+</span>
